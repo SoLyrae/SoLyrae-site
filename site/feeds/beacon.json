@@ -18,6 +18,18 @@
    ]
   },
   {
+   "id": "RUSTSEC-2026-0620",
+   "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0620",
+   "title": "[WATCH] Scalar Multiplication Arithmetic Bug in AVX-512 Backend",
+   "content_text": "Summary Any user using the AVX-512 backend of curve25519-dalek could have produced incorrect outputs on computations involving a scalar multiplication on an attacker-chosen Edwards or Ristretto point. This affects all versions of curve25519-dalek in the range 1.1.0–5.0.0, inclusive. No other backends are affected: serial, fiat, and simd (AVX2) are all fine. ## Who Is Affected Anyone who used… Used by Agave v4.4.2, Jito v4.4.2-jito: curve25519-dalek 3.2.0, curve25519-dalek 4.1.3. Included in the client release. Follow official client updates and guidance.",
+   "date_published": "2026-11-29T12:00:00Z",
+   "tags": [
+    "rust",
+    "agave",
+    "jito"
+   ]
+  },
+  {
    "id": "USN-9190-2",
    "url": "https://ubuntu.com/security/notices/USN-9190-2",
    "title": "[HIGH] Linux kernel (HWE) vulnerabilities",
@@ -858,16 +870,6 @@
    "title": "[WATCH] Linux kernel: net: ipv4: Fix UDP length overflow with PMTU discover and big MTU",
    "content_text": "This commit bounds cork->base.fragsize to IP_MAX_MTU to avoid a possible overflow of UDP length that triggers a WARN in udp_set_len_short when setsockopt IP_MTU_DISCOVER is set to IP_PMTUDISC_PROBE, and a large packet is sent over a netdev with an unusually large MTU. Steps to reproduce: 1. Set device MTU bigger than IP_MAX_MTU + 20. cork->base.fragsize will be set to that MTU in ip_setup_cork. 2. Set… Linux kernel, network stack (net). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
    "date_published": "2026-10-14T14:17:50Z",
-   "tags": [
-    "kernel"
-   ]
-  },
-  {
-   "id": "CVE-2026-98299",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-98299",
-   "title": "[WATCH] Linux kernel: tcp: do not let tcp_rmem be set below 4096",
-   "content_text": "We can hit a division by zero crash in tcp_rcvbuf_grow() and tcp_rcv_space_adjust(): divide error: 0000 [#1] PREEMPT SMP RIP: 0010:tcp_rcvbuf_grow+0x187/0x450 net/ipv4/tcp_input.c:939 ... grow = div_u64(((u64)rcvwin << 1) * (newval - oldval), oldval); The division uses oldval = tp->rcvq_space.space as divisor. When tp->rcvq_space.space is zero, this leads to a divide-by-zero exception. tp->rcvq_space.space is… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-10-06T09:18:20Z",
    "tags": [
     "kernel"
    ]

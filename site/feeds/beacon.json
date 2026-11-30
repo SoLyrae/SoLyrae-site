@@ -18,6 +18,76 @@
    ]
   },
   {
+   "id": "CVE-2026-99834",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-99834",
+   "title": "[WATCH] Linux kernel: tcp: fix reordering addition overflow in MTU probing",
+   "content_text": "Commit efb8763d7bbb (\"net: ipv4: bound TCP reordering sysctl writes and MTU probe sizes\") widened size_needed and the MSS multiplication, but tp->reordering + 1 is still evaluated as u32. RTAX_REORDERING accepts an unrestricted u32, and tcp_init_metrics() can install U32_MAX. In that case the extra-data requirement becomes zero. A write queue with probe_size - 1 data bytes and a FIN satisfies the… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-11-30T14:20:16Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-139565",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139565",
+   "title": "[WATCH] Linux kernel: ice: size ring stats arrays from the final queue count",
+   "content_text": "The ring stats arrays were sized in one place and indexed in another, with nothing reconciling the two. ice_vsi_alloc_stat_arrays() gave up as soon as a container existed: if (pf->vsi_stats[vsi->idx]) /* realloc will happen in rebuild path */ return 0; while ice_vsi_alloc_ring_stats() walks the arrays with ice_for_each_alloc_txq() / ice_for_each_alloc_rxq(), that is, up to vsi->alloc_txq / vsi->alloc_rxq… Linux kernel, network card driver (ice). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-11-30T14:19:37Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-139140",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139140",
+   "title": "[WATCH] Linux kernel: ipv6: Protect multiple routes insertion by table lock.",
+   "content_text": "syzbot reported the warning below. [0] While call_fib6_multipath_entry_notifiers() is called locklessly, fib6_siblings could be changed concurrently, leading to the warning (and later null-ptr-deref). Let's protect multiple routes insertion with tb6_lock. Along with that, ip6_ins_rt() and ip6_route_del() are changed to fib6_add() and fib6_del(). Note that fib6_del() finally calls… Linux kernel, network stack (ipv6). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-11-30T14:18:31Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-139136",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139136",
+   "title": "[WATCH] Linux kernel: net/mlx5: Only set num_doorbells on a fully initialized SF",
+   "content_text": "The validation for the num_doorbells devlink param rejects values greater than num_channels. For lightweight SFs, this ends up accessing a NULL priv->eq_table, leading to a crash. Fix that by rejecting setting num_doorbells on uninitialized SFs. Linux kernel, network card driver (net/mlx5). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-11-30T14:18:30Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-139098",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139098",
+   "title": "[WATCH] Linux kernel: tcp: avoid double destroy in tcp_abort() of an unaccepted child",
+   "content_text": "tcp_abort() checks for TCP_CLOSE while only owning the socket lock, then grabs the BH lock before calling tcp_done_with_error(). For a child still sitting in a listener accept queue (which can be reached via SOCK_DESTROY or bpf_sock_destroy()), inet_csk_listen_stop() can run in this window: it only holds the child BH lock, and calls inet_child_forget(), which disconnects, orphans and destroys the… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-11-30T14:18:18Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-100024",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-100024",
+   "title": "[WATCH] Linux kernel: bnxt_en: don't leave an XDP program installed when the open fails",
+   "content_text": "bnxt_xdp_set() stores the new program and drops the reference on the old one before reopening the NIC. If bnxt_open_nic() then fails, ndo_bpf() returns an error with the new program still in bp->xdp_prog. The caller treats the error as \"nothing was installed\" and drops its own reference, so bp->xdp_prog is left pointing at a freed program and the next XDP update dereferences it: BUG: unable to handle page fault… Linux kernel, network card driver (bnxt_en). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-11-30T14:17:17Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-100017",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-100017",
+   "title": "[WATCH] Linux kernel: net: gro: don't chain linear parts larger than gso_size into frag_list",
+   "content_text": "skb_gro_receive() chains an skb into the frag_list of the held packet when its payload cannot be attached as page frags: when its head is not a page fragment and still holds payload, or when its head and frags would overflow the frags[] array of the last packet. Since commit 5eddb24901ee (\"gro: add support of (hw)gro packets to gro stack\"), that skb may itself be a GSO packet whose linear part holds several gso_size… Linux kernel, network stack (net). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-11-30T14:17:16Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
    "id": "RUSTSEC-2026-0620",
    "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0620",
    "title": "[WATCH] Scalar Multiplication Arithmetic Bug in AVX-512 Backend",
@@ -794,82 +864,6 @@
    "title": "[WATCH] Linux kernel: ice: fix use-after-free in dynamic port cleanup",
    "content_text": "ice_dealloc_dynamic_port() uses dyn_port->vsi->idx to erase the dynamic port from pf->dyn_ports. However, it frees the VSI before reading the index for the erase, resulting in a use-after-free. Follow the reverse of the allocation order in ice_alloc_dynamic_port() by erasing the xarray entry before freeing the VSI. Linux kernel, network card driver (ice). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
    "date_published": "2026-10-23T13:17:27Z",
-   "tags": [
-    "kernel"
-   ]
-  },
-  {
-   "id": "RUSTSEC-2026-0387",
-   "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0387",
-   "title": "[INFO] Multiple timing variability issues in operations intended to be constant-time",
-   "content_text": "Summary Several operations intended to be constant-time could execute secret-dependent branches, depending on the compiler and target CPU. These include subtraction, zero counting, division, and Montgomery multiplication. Additionally, UintRef equality could terminate at the first unequal limb, and BoxedMontyForm::invert branched on whether an inverse exists. ## Impact Applications using affected operations… Used by Agave v4.4.2, Jito v4.4.2-jito: crypto-bigint 0.5.5. Already reviewed by the Agave and Jito teams: the release's audit configuration lists this advisory as accepted, with the team's reasoning in ci/do-audit.sh. No action needed.",
-   "date_published": "2026-10-23T12:00:00Z",
-   "tags": [
-    "rust",
-    "agave",
-    "jito"
-   ]
-  },
-  {
-   "id": "RUSTSEC-2026-0385",
-   "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0385",
-   "title": "[INFO] Non-constant-time mask generation and u128 comparisons",
-   "content_text": "Summary The ctutils::Choice type has mask generation functions for each unsigned integer size (u8, u16, u32, u64, u128). These are const fn and therefore can't reuse the asm!-backed mask generation in the cmov crate that's otherwise used to ensure constant-time. In releases prior to v0.4.4, the generated code from these functions could include a branch on commonly used platforms. This has been… Used by Agave v4.4.2, Jito v4.4.2-jito: ctutils 0.4.0. Already reviewed by the Agave and Jito teams: the release's audit configuration lists this advisory as accepted, with the team's reasoning in ci/do-audit.sh. No action needed.",
-   "date_published": "2026-10-23T12:00:00Z",
-   "tags": [
-    "rust",
-    "agave",
-    "jito"
-   ]
-  },
-  {
-   "id": "RUSTSEC-2026-0383",
-   "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0383",
-   "title": "[INFO] Bundled root certificates allow trust in distrusted emSign intermediates",
-   "content_text": "Affected versions include emSign ECC Root CA - G3, which can allow certificate paths through distrusted emSign intermediates. Affected versions may accept certificate paths containing distrusted emSign intermediate public keys. The private keys corresponding to these intermediates are now well known. Version 1.0.10+ removes this root. Version 0.26.11 is a compatibility wrapper that re-exports… Used by Agave v4.4.2: webpki-root-certs 1.0.2. Already reviewed by the Agave team: the release's audit configuration lists this advisory as accepted, with the team's reasoning in ci/do-audit.sh. No action needed.",
-   "date_published": "2026-10-19T12:00:00Z",
-   "tags": [
-    "rust",
-    "agave"
-   ]
-  },
-  {
-   "id": "RUSTSEC-2026-0381",
-   "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0381",
-   "title": "[INFO] Bundled root certificates allow trust in distrusted emSign intermediates",
-   "content_text": "Affected versions include emSign ECC Root CA - G3, which can allow certificate paths through distrusted emSign intermediates. Affected versions may accept certificate paths containing distrusted emSign intermediate public keys. The private keys corresponding to these intermediates are now well known. Version 1.0.10+ removes this root. The webpki-roots 0.26.11 compatibility package contains no independent trust… Used by Agave v4.4.2: webpki-roots 0.26.8, webpki-roots 1.0.0. Already reviewed by the Agave team: the release's audit configuration lists this advisory as accepted, with the team's reasoning in ci/do-audit.sh. No action needed.",
-   "date_published": "2026-10-19T12:00:00Z",
-   "tags": [
-    "rust",
-    "agave"
-   ]
-  },
-  {
-   "id": "CVE-2026-98807",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-98807",
-   "title": "[WATCH] Linux kernel: net/mlx5: Fix slab-out-of-bounds when handling team device events",
-   "content_text": "The mlx5_handle_changeupper_event() and mlx5_handle_changeinfodata_event() functions check for LAG masters (which includes both bonding and team devices) but only call bonding-specific APIs. When processing team device events, calling bond_slave_get_rcu() and bond_is_slave_inactive() on team_port structures causes KASAN to detect an out-of-bounds memory access since team_port is smaller than bond slave. Fix this by… Linux kernel, network card driver (net/mlx5). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-10-18T16:17:34Z",
-   "tags": [
-    "kernel"
-   ]
-  },
-  {
-   "id": "CVE-2026-98573",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-98573",
-   "title": "[WATCH] Linux kernel: net: skbuff: fix pull-bound underflow in skb_checksum_setup_ipv6()",
-   "content_text": "skb_maybe_pull_tail() subtracts skb_headlen(skb) from the unsigned max argument and passes the result to pskb_pull_tail() as a signed int. The function does not ensure that max is at least skb_headlen(skb). This can happen while parsing IPv6 extension headers when an skb already has a linear area larger than MAX_IPV6_HDR_LEN. Once the parser needs data beyond the linear area, max - skb_headlen(skb) wraps and is… Linux kernel, network stack (net). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-10-18T16:17:09Z",
-   "tags": [
-    "kernel"
-   ]
-  },
-  {
-   "id": "CVE-2026-98393",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-98393",
-   "title": "[WATCH] Linux kernel: net: ipv4: Fix UDP length overflow with PMTU discover and big MTU",
-   "content_text": "This commit bounds cork->base.fragsize to IP_MAX_MTU to avoid a possible overflow of UDP length that triggers a WARN in udp_set_len_short when setsockopt IP_MTU_DISCOVER is set to IP_PMTUDISC_PROBE, and a large packet is sent over a netdev with an unusually large MTU. Steps to reproduce: 1. Set device MTU bigger than IP_MAX_MTU + 20. cork->base.fragsize will be set to that MTU in ip_setup_cork. 2. Set… Linux kernel, network stack (net). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-10-14T14:17:50Z",
    "tags": [
     "kernel"
    ]

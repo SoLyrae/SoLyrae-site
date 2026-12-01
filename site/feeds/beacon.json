@@ -18,6 +18,16 @@
    ]
   },
   {
+   "id": "CVE-2026-139098",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139098",
+   "title": "[HIGH] Linux kernel: tcp: avoid double destroy in tcp_abort() of an unaccepted child",
+   "content_text": "tcp_abort() checks for TCP_CLOSE while only owning the socket lock, then grabs the BH lock before calling tcp_done_with_error(). For a child still sitting in a listener accept queue (which can be reached via SOCK_DESTROY or bpf_sock_destroy()), inet_csk_listen_stop() can run in this window: it only holds the child BH lock, and calls inet_child_forget(), which disconnects, orphans and destroys the… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-11-30T14:18:18Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
    "id": "CVE-2026-99834",
    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-99834",
    "title": "[WATCH] Linux kernel: tcp: fix reordering addition overflow in MTU probing",
@@ -53,16 +63,6 @@
    "title": "[WATCH] Linux kernel: net/mlx5: Only set num_doorbells on a fully initialized SF",
    "content_text": "The validation for the num_doorbells devlink param rejects values greater than num_channels. For lightweight SFs, this ends up accessing a NULL priv->eq_table, leading to a crash. Fix that by rejecting setting num_doorbells on uninitialized SFs. Linux kernel, network card driver (net/mlx5). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
    "date_published": "2026-11-30T14:18:30Z",
-   "tags": [
-    "kernel"
-   ]
-  },
-  {
-   "id": "CVE-2026-139098",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139098",
-   "title": "[WATCH] Linux kernel: tcp: avoid double destroy in tcp_abort() of an unaccepted child",
-   "content_text": "tcp_abort() checks for TCP_CLOSE while only owning the socket lock, then grabs the BH lock before calling tcp_done_with_error(). For a child still sitting in a listener accept queue (which can be reached via SOCK_DESTROY or bpf_sock_destroy()), inet_csk_listen_stop() can run in this window: it only holds the child BH lock, and calls inet_child_forget(), which disconnects, orphans and destroys the… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-11-30T14:18:18Z",
    "tags": [
     "kernel"
    ]

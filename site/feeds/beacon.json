@@ -18,6 +18,17 @@
    ]
   },
   {
+   "id": "USN-9444-1",
+   "url": "https://ubuntu.com/security/notices/USN-9444-1",
+   "title": "[HIGH] util-linux vulnerabilities",
+   "content_text": "It was discovered that libmount in util-linux did not properly handle the failure of an external mount helper. A local attacker could possibly use this issue to escalate privileges. (CVE-2026-76642) It was discovered that the nsenter utility in util-linux leaked a file descriptor when using the --join-cgroup option. A local attacker could possibly use this issue to terminate unrelated privileged processes, leading… Ubuntu. Run apt update and apt upgrade, then reboot if the kernel changed.",
+   "date_published": "2026-12-02T20:09:21Z",
+   "tags": [
+    "ubuntu",
+    "kernel"
+   ]
+  },
+  {
    "id": "CVE-2026-139098",
    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139098",
    "title": "[HIGH] Linux kernel: tcp: avoid double destroy in tcp_abort() of an unaccepted child",
@@ -854,16 +865,6 @@
    "title": "[WATCH] Linux kernel: tcp: reject net_iov in zerocopy receive mapping hints",
    "content_text": "After copying a readable prefix, receive_fallback_to_copy() asks tcp_zerocopy_set_hint_for_skb() where page mapping can resume. If the next skb is unreadable, find_next_mappable_frag() passes its net_iov fragment to can_map_frag(). skb_frag_page() returns NULL for a net_iov, but can_map_frag() dereferences it in PageCompound(). A v7.2 KASAN run on a connected TCP socket with 64 readable bytes followed by a… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
    "date_published": "2026-10-23T13:17:29Z",
-   "tags": [
-    "kernel"
-   ]
-  },
-  {
-   "id": "CVE-2026-99044",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-99044",
-   "title": "[WATCH] Linux kernel: ice: fix use-after-free in dynamic port cleanup",
-   "content_text": "ice_dealloc_dynamic_port() uses dyn_port->vsi->idx to erase the dynamic port from pf->dyn_ports. However, it frees the VSI before reading the index for the erase, resulting in a use-after-free. Follow the reverse of the allocation order in ice_alloc_dynamic_port() by erasing the xarray entry before freeing the VSI. Linux kernel, network card driver (ice). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-10-23T13:17:27Z",
    "tags": [
     "kernel"
    ]

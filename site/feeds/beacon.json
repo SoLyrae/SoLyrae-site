@@ -18,6 +18,17 @@
    ]
   },
   {
+   "id": "USN-9466-1",
+   "url": "https://ubuntu.com/security/notices/USN-9466-1",
+   "title": "[HIGH] OpenSSL vulnerabilities",
+   "content_text": "Filipe Casal discovered that OpenSSL did not correctly handle certain memory operations. An attacker could possibly use this issue to cause a denial of service or execute arbitrary code. (CVE-2026-107493) Duc Anh Luu discovered that OpenSSL did not correctly handle queueing certain RETIRE_CONNECTION_ID frames. A remote attacker could possibly use this issue to cause a denial of service. This issue only affected… Ubuntu. Run apt update and apt upgrade, then reboot if the kernel changed.",
+   "date_published": "2026-12-03T00:59:31Z",
+   "tags": [
+    "ubuntu",
+    "openssl"
+   ]
+  },
+  {
    "id": "USN-9444-1",
    "url": "https://ubuntu.com/security/notices/USN-9444-1",
    "title": "[HIGH] util-linux vulnerabilities",
@@ -855,16 +866,6 @@
    "title": "[HIGH] Linux kernel: tcp: fix use-after-free of retransmit_skb_hint in tcp_send_synack()",
    "content_text": "When tcp_send_synack() replaces the cloned SYN skb at the head of the retransmit queue with a copy, it frees the original with tcp_rtx_queue_unlink_and_free() and only repairs tp->highest_sack. tp->retransmit_skb_hint keeps pointing at the freed skbuff_fclone_cache object. The dangling hint is read in tcp_verify_retransmit_hint() and used as the root of the rbtree walk in tcp_xmit_retransmit_queue(). … Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
    "date_published": "2026-10-07T13:17:23Z",
-   "tags": [
-    "kernel"
-   ]
-  },
-  {
-   "id": "CVE-2026-99055",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-99055",
-   "title": "[WATCH] Linux kernel: tcp: reject net_iov in zerocopy receive mapping hints",
-   "content_text": "After copying a readable prefix, receive_fallback_to_copy() asks tcp_zerocopy_set_hint_for_skb() where page mapping can resume. If the next skb is unreadable, find_next_mappable_frag() passes its net_iov fragment to can_map_frag(). skb_frag_page() returns NULL for a net_iov, but can_map_frag() dereferences it in PageCompound(). A v7.2 KASAN run on a connected TCP socket with 64 readable bytes followed by a… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-10-23T13:17:29Z",
    "tags": [
     "kernel"
    ]

@@ -221,7 +221,7 @@
    "id": "USN-9466-1",
    "url": "https://ubuntu.com/security/notices/USN-9466-1",
    "title": "[HIGH] OpenSSL vulnerabilities",
-   "content_text": "Filipe Casal discovered that OpenSSL did not correctly handle certain memory operations. An attacker could possibly use this issue to cause a denial of service or execute arbitrary code. (CVE-2026-107493) Duc Anh Luu discovered that OpenSSL did not correctly handle queueing certain RETIRE_CONNECTION_ID frames. A remote attacker could possibly use this issue to cause a denial of service. This issue only affected… Ubuntu. Run apt update and apt upgrade, then reboot if the kernel changed.",
+   "content_text": "Filipe Casal discovered that OpenSSL did not correctly handle certain memory operations. An attacker could possibly use this issue to cause a denial of service or execute arbitrary code. (CVE-2026-107493) Duc Anh Luu discovered that OpenSSL did not correctly handle queueing certain RETIRE_CONNECTION_ID frames. A remote attacker could possibly use this issue to cause a denial of service. This issue only affected… Ubuntu 22.04, 24.04, 26.04. Run apt update and apt upgrade, then reboot if the kernel changed.",
    "date_published": "2026-12-03T00:59:31Z",
    "tags": [
     "ubuntu",

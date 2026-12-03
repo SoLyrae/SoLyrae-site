@@ -18,6 +18,206 @@
    ]
   },
   {
+   "id": "CVE-2026-143348",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143348",
+   "title": "[WATCH] Linux kernel: ipv6: fix fib6 walker UAF on NLM_F_REPLACE",
+   "content_text": "fib6_walker uses w->leaf to remember the next fib6_info to dump, so an RTM_GETROUTE dump can continue there on the next recvmsg(). This assumes that whoever removes a route from the tree also updates the walkers pointing at it. fib6_del_route() does: it moves w->leaf to the next route. The NLM_F_REPLACE branch of fib6_add_rt2node() does not: it removes the old route, fib6_add() frees it, and w->leaf… Linux kernel, network stack (ipv6). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:18:23Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143292",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143292",
+   "title": "[WATCH] Linux kernel: tcp: wait for TIME_WAIT teardown before freeing per-netns ehash",
+   "content_text": "inet_twsk_kill() removes a TIME_WAIT socket from the established hash before it finishes using the ehash lock, hashinfo and bind tables, and before it drops the death-row reference. A running timer can therefore unhash its socket before inet_twsk_purge() reaches it. The purge cannot synchronize with that timer, and tcp_sk_exit_batch() can free the private ehash and hashinfo while inet_twsk_kill() is still using… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:18:14Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143276",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143276",
+   "title": "[WATCH] Linux kernel: tcp: ipv6: do not read ireq->pktopts from tcp_v6_send_synack()",
+   "content_text": "When IPV6_FL_F_REFLECT is set on a listener, or the net.ipv6.flowlabel_reflect sysctl has FLOWLABEL_REFLECT_ESTABLISHED, tcp_v6_send_synack() reflects the flowlabel of the SYN packet, reading it from the skb stored in ireq->pktopts. Since commit 079096f103fa (\"tcp/dccp: install syn_recv requests into ehash table\"), request sockets are processed without holding the listener lock. A cpu can then process a… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:18:11Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143262",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143262",
+   "title": "[WATCH] Linux kernel: tcp: ipv6: free ireq->ipv6_opt after an RCU grace period",
+   "content_text": "ireq->ipv6_opt is only set by calipso_req_setattr(), when a CALIPSO NetLabel mapping is configured. Request socket migration (net.ipv4.tcp_migrate_req=1, or a BPF_SK_REUSEPORT_SELECT_OR_MIGRATE program) clones the request socket with inet_reqsk_clone(), so that the old request socket and its clone share the same ipv6_opt, then reqsk_migrate_reset() clears the pointer in the old one. Another cpu holding a reference… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:18:08Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143258",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143258",
+   "title": "[WATCH] Linux kernel: net/mlx5e: TC, Fix double free of branch in failure",
+   "content_text": "When allocating the false branch fails in parse_branch_ctrl(), the already allocated true branch is freed but attr->branch_true is left pointing to it. The caller parse_tc_actions() fails the flow, and free_flow_post_acts(), mlx5_free_flow_attr_actions() which calls again free_branch_attr() on attr->branch_true. Clear the pointer after freeing it. This bug is theoretical and was compile tested only. Linux kernel, network card driver (net/mlx5e). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:18:05Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143233",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143233",
+   "title": "[WATCH] Linux kernel: xsk: fix list corruption in xsk_buff_add_frag()",
+   "content_text": "In aligned mode, a fill ring address maps straight to its pool->heads[] entry. If user space posts the same address twice, a driver can pass xsk_buff_add_frag() a buffer that is the head of the frame or is already on pool->xskb_list or pool->free_list. Re-adding a linked node corrupts the list. With buffers A, B, C, B, xsk_rcv_zc() emits two descriptors instead of four and leaves the list head pointing at a… Linux kernel, network stack (xsk). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:18:02Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143234",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143234",
+   "title": "[WATCH] Linux kernel: net: skbuff: preserve fclone lifetime when freeing stolen heads",
+   "content_text": "skb_morph() can give an skb from skbuff_fclone_cache a page-fragment head without changing its fclone tag. IPv4 reassembly can produce such an skb, which can subsequently reach the GRO stolen-head path. napi_skb_free_stolen_head() puts the shell into the ordinary NAPI skb cache without dropping its fclone_ref. If the embedded companion is still live, KASAN poisons it along with the original, and later cache reuse… Linux kernel, network stack (net). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:18:02Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143210",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143210",
+   "title": "[WATCH] Linux kernel: net: skbuff: uncharge trimmed zerocopy frags on error",
+   "content_text": "zerocopy_sg_from_iter() accounts for the frags that it adds even when it returns an error: it adds the growth of skb->truesize to sk_wmem_queued and, unless the skb is pure zerocopy, charges it to the socket. On error, skb_zerocopy_iter_stream() cannot free the skb, as it may hold data from an earlier send. It trims the new frags, but leaves skb->truesize and their accounting in place. Repeated failed sends to… Linux kernel, network stack (net). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:17:58Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143203",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143203",
+   "title": "[WATCH] Linux kernel: tcp: do not resurrect a former listener with SO_ATTACH_REUSEPORT_[CE]BPF",
+   "content_text": "After listen() + shutdown(), a TCP socket is moved to the closed section of its reuseport group, while TCP_NEW_SYN_RECV requests can still reference it as rsk_listener. If SO_ATTACH_REUSEPORT_[CE]BPF is then used on this socket, reuseport_attach_prog() calls reuseport_alloc(), which resurrects it into the listening section of a new group, even though the socket is still in TCP_CLOSE. After close(), the socket… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:17:57Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143196",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143196",
+   "title": "[WATCH] Linux kernel: net/mlx5: HWS, fix flow meter release on FTE update",
+   "content_text": "HWS has no duplicate match. When a flower filter is replaced in place, its new rule waits as the pending duplicate of the old FTE. Once the old rule goes, switch_to_pending_act_dests() copies the pending actions over the FTE before update_fte() releases the actions of the old rule. An HWS rule reads the base id of its meter action through a pointer to the exe_aso of the FTE. That release takes the meter action of… Linux kernel, network card driver (net/mlx5). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:17:56Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143191",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143191",
+   "title": "[WATCH] Linux kernel: tcp: Pass req->rsk_listener to inet_csk_reqsk_queue_drop() in tcp_check_req().",
+   "content_text": "When connection migration happens in tcp_v[46]_rcv(), a new listener is passed to tcp_check_req(). When either of the following is true, * the new listener queue is full and net.ipv4.tcp_abort_on_overflow is set * the packet has RST or (not stripped) SYN tcp_check_req() sends RST and calls inet_csk_reqsk_queue_drop(). Here, the new listener is passed, and its qlen is decremented wrongly while reqsk is… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:17:55Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143163",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143163",
+   "title": "[WATCH] Linux kernel: net/mlx5e: Fix queue stats access to queues without stats",
+   "content_text": "I am seeing the following mlx5e crash in the Meta fleet: pc : mlx5e_get_queue_stats_rx+0x4c/0xc8 Call trace: mlx5e_get_queue_stats_rx+0x4c/0xc8 (P) netdev_stat_queue_sum+0x78/0x480 netdev_nl_qstats_get_dump_one+0xf0/0x268 netdev_nl_qstats_get_dumpit+0x7c/0x1f8 When dumping device-wide qstats, the core calls the per-queue callbacks for every queue below real_num_{rx,tx}_queues, regardless of whether… Linux kernel, network card driver (net/mlx5e). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:17:51Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143150",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143150",
+   "title": "[WATCH] Linux kernel: tcp: fix request_sock use-after-free during Fast Open accept()",
+   "content_text": "Commit e3d95ad7da4f (\"inet: avoid fastopen lock for regular accept()\") made inet_csk_accept() check tfo_listener before taking fastopenq.lock to avoid taking the lock for connections that did not use Fast Open. reqsk_fastopen_remove() clears tfo_listener while holding fastopenq.lock, then reads req->sk. If inet_csk_accept() concurrently observes tfo_listener after it has been cleared, it skips fastopenq.lock… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:17:49Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143152",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143152",
+   "title": "[WATCH] Linux kernel: tcp: do not coalesce segments after FIN",
+   "content_text": "A FIN consumes a sequence number. If another FIN segment is coalesced into an skb that already carries FIN, end_seq advances to account for the additional FIN, but tcp_flags still contains only one FIN bit. When the preceding gap is filled and tcp_ofo_queue() processes the coalesced skb, rcv_nxt advances to the skb's end_seq. When the receive path consumes all data in the skb, copied_seq advances by the data length… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:17:49Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143153",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143153",
+   "title": "[WATCH] Linux kernel: tcp: free saved_syn after an RCU grace period",
+   "content_text": "tcp_reqsk_record_syn() allocates saved_syn separately from its request socket. bpf_sock_ops_get_syn() can load that pointer while processing a retransmitted SYN under RCU. There are two ownership transfers which can let another CPU reclaim the allocation while such a reader is still using it. First, tcp_move_syn() transfers req->saved_syn to a newly created child socket. The child can be closed and… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:17:49Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143144",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143144",
+   "title": "[WATCH] Linux kernel: ipv6: reject routes without an inet6_dev",
+   "content_text": "ip6_route_output() and ip6_route_lookup() can return an error-free route whose rt6i_idev is NULL. Lowering an external nexthop device's MTU below IPV6_MIN_MTU tears down its inet6_dev, while fib6_ifdown() leaves routes using nexthop objects in the FIB. An unprivileged user with CAP_NET_ADMIN in a private user and network namespace can construct this state. Consumers which treat a route without an error as usable… Linux kernel, network stack (ipv6). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:17:48Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143146",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143146",
+   "title": "[WATCH] Linux kernel: ipv4: fib_trie: prevent speculative out-of-bounds child access",
+   "content_text": "fib_table_lookup() checks the child index against the bounds before passing it to get_child_rcu(). The index is derived from the lookup key, which in turn is derived from flp->daddr. A userspace process can therefore influence the index by triggering lookups for chosen destination IPv4 addresses. If this bounds check is mispredicted as in-bounds, an out-of-bounds index can be transiently passed to get_child_rcu()… Linux kernel, network stack (ipv4). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:17:48Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143137",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143137",
+   "title": "[WATCH] Linux kernel: net: gro: do not undo remote checksum offload on merged packets",
+   "content_text": "skb_gro_flush_final_remcsum() calls skb_gro_remcsum_cleanup() to undo the checksum adjustment done by skb_gro_remcsum_process() when the packet was not consumed by GRO. When the inner handler merged the packet (NAPI_GRO_CB(skb)->same_flow is set), grc->offset can no longer be trusted: - skb_gro_receive() either gives the frags or the head of the skb to the held packet, or uses skb_pull(skb, offset) before… Linux kernel, network stack (net). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:17:47Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143138",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143138",
+   "title": "[WATCH] Linux kernel: net: gro: avoid parsing headers from shared fragments",
+   "content_text": "When an skb has an empty linear head, skb_gro_reset_offset() can expose the first page fragment directly to GRO header parsers. For an SKBFL_SHARED_FRAG skb, those bytes may still be writable through a file mapping. Headers validated during receive can therefore differ from the headers later copied into the linear head and used during completion. For example, changing an IPv6 destination-options length between… Linux kernel, network stack (net). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:17:47Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-142949",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142949",
+   "title": "[WATCH] Linux kernel: tcp: fix NULL pointer dereference when restarting a Fast Open listener",
+   "content_text": "When a valid RST is received for a Fast Open child accepted before the three-way handshake completes, reqsk_fastopen_remove() adds the request_sock to the listener's RST list if the listener is in TCP_LISTEN. An application can call shutdown(SHUT_RD) on a listener socket. inet_csk_listen_stop() checks rskq_rst_head without holding fastopenq.lock. If rskq_rst_head is NULL, it does not acquire the lock and therefore… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:17:13Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
    "id": "USN-9466-1",
    "url": "https://ubuntu.com/security/notices/USN-9466-1",
    "title": "[HIGH] OpenSSL vulnerabilities",
@@ -654,220 +854,6 @@
    "tags": [
     "rust",
     "agave"
-   ]
-  },
-  {
-   "id": "RUSTSEC-2026-0348",
-   "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0348",
-   "title": "[INFO] Brotli certificate decompression can allocate up to 1 GiB before authentication",
-   "content_text": "The built-in Brotli certificate decompressor (enabled by the non-default brotli crate feature) bounded the size of the decompressed output, but accepted a peer-selected history window. Brotli's large-window extension was enabled, so a five-byte header could cause an allocation of 1 GiB. A peer can abort a process whose allocator cannot satisfy that request. No trusted certificate is required by the attacker… Used by Agave v4.4.2: rustls 0.23.45. Already reviewed by the Agave team: the release's audit configuration lists this advisory as accepted, with the team's reasoning in ci/do-audit.sh. No action needed.",
-   "date_published": "2026-10-14T12:00:00Z",
-   "tags": [
-    "rust",
-    "agave"
-   ]
-  },
-  {
-   "id": "RUSTSEC-2026-0349",
-   "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0349",
-   "title": "[INFO] Unauthenticated ServerHello can downgrade later connections to classical key exchange",
-   "content_text": "The client recorded the server-selected key exchange group for each server name when processing the ServerHello, before the server was authenticated. This record is used to predict which key share to send in future ClientHellos to that server name. A network attacker can answer one connection attempt with a ServerHello selecting X25519, and then close the connection. Later ClientHellos for that name carry only an… Used by Agave v4.4.2: rustls 0.23.45. Already reviewed by the Agave team: the release's audit configuration lists this advisory as accepted, with the team's reasoning in ci/do-audit.sh. No action needed.",
-   "date_published": "2026-10-14T12:00:00Z",
-   "tags": [
-    "rust",
-    "agave"
-   ]
-  },
-  {
-   "id": "CVE-2026-123158",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123158",
-   "title": "[CRITICAL] OpenBSD OpenSSH Unexpected Status Code or Return Value Vulnerability",
-   "content_text": "OpenBSD OpenSSH on Linux contains an unexpected status code or return value vulnerability that could allow for authentication bypass. OpenBSD OpenSSH. Update or mitigate as the vendor advises. CISA lists this flaw as exploited in attacks (deadline Nov 12, 2026 for US agencies).",
-   "date_published": "2026-11-09T00:00:00Z",
-   "tags": [
-    "openssh"
-   ]
-  },
-  {
-   "id": "DSA-6616-1",
-   "url": "https://lists.debian.org/debian-security-announce/2026/msg00536.html",
-   "title": "[WATCH] linux - security update",
-   "content_text": "Several vulnerabilities have been discovered in the Linux kernel that may lead to a privilege escalation, denial of service or information leaks. https://security-tracker.debian.org/tracker/DSA-6616-1 Debian stable. Run apt update and apt upgrade, then reboot if the kernel changed.",
-   "date_published": "2026-11-08T00:00:00Z",
-   "tags": [
-    "debian",
-    "kernel"
-   ]
-  },
-  {
-   "id": "DSA-6602-1",
-   "url": "https://lists.debian.org/debian-security-announce/2026/msg00521.html",
-   "title": "[WATCH] linux - security update",
-   "content_text": "Several vulnerabilities have been discovered in the Linux kernel that may lead to a privilege escalation, denial of service or information leaks. https://security-tracker.debian.org/tracker/DSA-6602-1 Debian stable. Run apt update and apt upgrade, then reboot if the kernel changed.",
-   "date_published": "2026-11-02T00:00:00Z",
-   "tags": [
-    "debian",
-    "kernel"
-   ]
-  },
-  {
-   "id": "CVE-2026-99138",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-99138",
-   "title": "[WATCH] Linux kernel: tcp: fix use-after-free in do_tcp_getsockopt(TCP_CC_INFO)",
-   "content_text": "do_tcp_getsockopt() reads icsk->icsk_ca_ops and dereferences the get_info function pointer without rcu_read_lock(). With BPF struct_ops congestion control, ca_ops can point to dynamically allocated memory that is freed concurrently, resulting in a use-after-free when the kernel dereferences or calls through the stale pointer. BUG: KASAN: slab-use-after-free in do_tcp_getsockopt+0x2037/0x23e0 Read of size 8 at… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-10-28T11:17:33Z",
-   "tags": [
-    "kernel"
-   ]
-  },
-  {
-   "id": "CVE-2026-99139",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-99139",
-   "title": "[WATCH] Linux kernel: tcp: fix use-after-free in do_tcp_getsockopt(TCP_CONGESTION)",
-   "content_text": "do_tcp_getsockopt() reads icsk->icsk_ca_ops->name without holding rcu_read_lock(). Since commit 0baf26b0fcd7 (\"bpf: tcp: Support tcp_congestion_ops in bpf\"), icsk_ca_ops can point to dynamically allocated BPF struct_ops memory that may be freed concurrently via setsockopt(TCP_CONGESTION), leading to a use-after-free. BUG: KASAN: slab-use-after-free in _copy_to_user+0x37/0x60 Read of size 16 at addr… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-10-28T11:17:33Z",
-   "tags": [
-    "kernel"
-   ]
-  },
-  {
-   "id": "CVE-2026-99081",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-99081",
-   "title": "[HIGH] Linux kernel: bnxt_en: fix DMA mapping length for padded small packets",
-   "content_text": "Stefan Fleischmann reported Intel IOMMU DMA Read faults on BCM57412 NetXtreme-E NICs when transmitting packets on VLAN/macvlan interfaces: DMAR: [DMA Read NO_PASID] Request device [18:00.0] fault addr 0xfc499000 [fault reason 0x06] PTE Read access is not set bnxt_en 0000:18:00.0 eno1np0: Abandoning msg {0xb4 0x41a} len: 0 due to firmware status: 0x2000001 ... NETDEV WATCHDOG: eno1np0 (bnxt_en)… Linux kernel, network card driver (bnxt_en). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-10-23T13:17:32Z",
-   "tags": [
-    "kernel"
-   ]
-  },
-  {
-   "id": "CVE-2026-99074",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-99074",
-   "title": "[WATCH] Linux kernel: ipv4: stop PMTU walk when nexthop group shrinks",
-   "content_text": "Commit 7d3f3b4367f3 (\"net: ipv4: Cache pmtu for all packet paths if multipath enabled\") made ip_rt_update_pmtu() update every path. For nexthop objects, fib_info_num_path() and fib_info_nhc() independently load nh->nh_grp. RCU protects each group's lifetime but does not make the loads observe the same group. If replacement shrinks the group after the loop accepts an index, fib_info_nhc() returns NULL and… Linux kernel, network stack (ipv4). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-10-23T13:17:31Z",
-   "tags": [
-    "kernel"
-   ]
-  },
-  {
-   "id": "RUSTSEC-2026-0418",
-   "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0418",
-   "title": "[INFO] libz-sys build script leaks environment variables in the build directory",
-   "content_text": "The build script of libz-sys version ). Note that upgrading libz-sys does not remove values already written. If an affected build already ran with secrets in its environment, clear CI caches and stored artifacts containing its target/build directory, and consider rotating those secrets. Used by Agave v4.4.2, Jito v4.4.2-jito: libz-sys 1.1.3. Already reviewed by the Agave and Jito teams: the release's audit configuration lists this advisory as accepted, with the team's reasoning in ci/do-audit.sh. No action needed.",
-   "date_published": "2026-10-28T12:00:00Z",
-   "tags": [
-    "rust",
-    "agave",
-    "jito"
-   ]
-  },
-  {
-   "id": "RUSTSEC-2026-0433",
-   "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0433",
-   "title": "[INFO] Quadratic parsing of nested image wikilinks with ENABLE_WIKILINKS",
-   "content_text": "With Options::ENABLE_WIKILINKS, handle_wikilink builds a wikilink's target from the raw text of its body: scan_wikilink_pipe walks it looking for |, then contains('\\0') and from_replace_nuls walk it again. Once a wikilink is created, disable_all_links only disables Link entries, so every enclosing ![[ stays live on the wikilink stack. On ![[![[![[…]]]]]] each of those openers then resolves in turn and rescans… Used by Agave v4.4.2, Jito v4.4.2-jito: pulldown-cmark 0.13.1. Already reviewed by the Agave and Jito teams: the release's audit configuration lists this advisory as accepted, with the team's reasoning in ci/do-audit.sh. No action needed.",
-   "date_published": "2026-10-28T12:00:00Z",
-   "tags": [
-    "rust",
-    "agave",
-    "jito"
-   ]
-  },
-  {
-   "id": "CVE-2026-46300",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-46300",
-   "title": "[CRITICAL] Linux Kernel Missing Initialization of a Variable Vulnerability",
-   "content_text": "Linux Kernel contains a missing initialization of a variable vulnerability that could allow for unintended modification of page-cache-backed data via failure to preserve the shared-fragment marker during socket buffer coalescing, causing ESP input processing to decrypt shared fragments in place. This vulnerability can be chained with CVE-2026-109618 and CVE-2026-109619 to implant PHP webshells and run commands as… Linux Kernel. Update or mitigate as the vendor advises. CISA lists this flaw as exploited in attacks (deadline Oct 31, 2026 for US agencies).",
-   "date_published": "2026-10-28T00:00:00Z",
-   "tags": [
-    "kernel"
-   ]
-  },
-  {
-   "id": "GHSA-vp88-798v-h67f",
-   "url": "https://osv.dev/vulnerability/GHSA-vp88-798v-h67f",
-   "title": "[INFO] rustls: ECH rejection can expose buffered application data to authenticated outer server before ech_required alert",
-   "content_text": "In rustls 0.23.44 and 0.23.45, application data that a client buffers before the handshake completes is sent to the server even when the server rejects Encrypted Client Hello (ECH). When the server rejects ECH, the client completes the handshake with the outer ClientHello and authenticates the server against the ECH config's public_name. At the end of the handshake, start_traffic() encrypts and queues any… Used by Agave v4.4.2: rustls 0.23.45. Already reviewed by the Agave team: the release's audit configuration lists this advisory as accepted, with the team's reasoning in ci/do-audit.sh. No action needed.",
-   "date_published": "2026-10-27T16:08:59Z",
-   "tags": [
-    "rust",
-    "agave"
-   ]
-  },
-  {
-   "id": "GHSA-w44r-93j7-qv28",
-   "url": "https://osv.dev/vulnerability/GHSA-w44r-93j7-qv28",
-   "title": "[INFO] rustls: An unauthenticated ServerHello poisons the per-name key-exchange record, so later ClientHellos carry only a classical X25519 share",
-   "content_text": "Summary The client records the server-selected key-exchange group per server name when it processes the ServerHello, before the server is authenticated. A network attacker can answer one connection attempt for a target name with a ServerHello that selects X25519 and close the connection. Later ClientHellos for that name carry one X25519 share while supported_groups still lists X25519MLKEM768 first. If the server… Used by Agave v4.4.2: rustls 0.23.45. Already reviewed by the Agave team: the release's audit configuration lists this advisory as accepted, with the team's reasoning in ci/do-audit.sh. No action needed.",
-   "date_published": "2026-10-27T16:08:54Z",
-   "tags": [
-    "rust",
-    "agave"
-   ]
-  },
-  {
-   "id": "GHSA-c8m5-c952-6cm4",
-   "url": "https://osv.dev/vulnerability/GHSA-c8m5-c952-6cm4",
-   "title": "[INFO] Rustls: Session Debug formatting exposes TLS master secrets and resumption PSKs",
-   "content_text": "Summary Formatting a client session value with Debug exposes its TLS 1.2 master secret or TLS 1.3 resumption PSK. A custom session store that logs these values can disclose keys to readers of the logs. Ordinary connection and built-in cache diagnostics remain redacted, and the session-store interface already warns that its values are sensitive. ### Details Derived formatters traverse the session's secret-bearing… Used by Agave v4.4.2: rustls 0.23.45. Already reviewed by the Agave team: the release's audit configuration lists this advisory as accepted, with the team's reasoning in ci/do-audit.sh. No action needed.",
-   "date_published": "2026-10-27T16:08:47Z",
-   "tags": [
-    "rust",
-    "agave"
-   ]
-  },
-  {
-   "id": "GHSA-h2v8-394m-p7vv",
-   "url": "https://osv.dev/vulnerability/GHSA-h2v8-394m-p7vv",
-   "title": "[INFO] Rustls: Brotli certificate decompression can allocate an attacker-controlled amount of memory up to 1 GiB before authentication.",
-   "content_text": "Summary The built-in (but disabled by default) Brotli certificate decoder bounds the output buffer but accepts an input-selected history window. A header of five bytes can specify a 1 GiB window allocation. A peer can abort a process whose allocator cannot satisfy that request. A client must enable Brotli and connect to the peer; a server must enable Brotli and request a client certificate. Neither direction… Used by Agave v4.4.2: rustls 0.23.45. Already reviewed by the Agave team: the release's audit configuration lists this advisory as accepted, with the team's reasoning in ci/do-audit.sh. No action needed.",
-   "date_published": "2026-10-27T16:08:36Z",
-   "tags": [
-    "rust",
-    "agave"
-   ]
-  },
-  {
-   "id": "RUSTSEC-2026-0486",
-   "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0486",
-   "title": "[WATCH] xattr functions mark unwritten bytes as initialized when given a zero-length buffer",
-   "content_text": "The extended-attribute functions in rustix::fs (getxattr, lgetxattr, fgetxattr, listxattr, llistxattr and flistxattr) write into a Buffer and then mark as many bytes initialized as the system call reported. When the buffer has zero length, the operating system treats the call as a size query: it writes nothing and returns the size of the attribute value or of the name list. rustix still marked that… Used by Agave v4.4.2, Jito v4.4.2-jito: rustix 1.1.4. Included in the client release. Follow official client updates and guidance.",
-   "date_published": "2026-10-27T12:00:00Z",
-   "tags": [
-    "rust",
-    "agave",
-    "jito"
-   ]
-  },
-  {
-   "id": "CVE-2026-98965",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-98965",
-   "title": "[HIGH] Linux kernel: ice: Restore Ordered MMIO Writes for Tx Doorbells",
-   "content_text": "The DQL accounting state which tracks the number of bytes queued for the NIC to transmit, namely dql->num_queued, is updated by the ICE driver when it invokes netdev_tx_sent_queue(). Subsequently the driver updates the hardware queue tail allowing the NIC to begin processing the work queue. The queue accounting update should be ordered before the NIC begins transmitting descriptors. The transmit path currently… Linux kernel, network card driver (ice). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-10-23T13:17:17Z",
-   "tags": [
-    "kernel"
-   ]
-  },
-  {
-   "id": "CVE-2026-98532",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-98532",
-   "title": "[HIGH] Linux kernel: ipv6: do not let ipv6_find_hdr() return an offset past the packet end",
-   "content_text": "ipv6_find_hdr() walks the extension header chain, skipping each header by the length that header itself declares. ipv6_optlen() returns up to 2048, and the skip is never checked against skb->len, so the offset stored in *offset can point past the end of the packet. openvswitch installs that offset as the transport header, and update_ipv6_checksum() then reads and writes the transport checksum field out of… Linux kernel, network stack (ipv6). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-10-18T16:17:04Z",
-   "tags": [
-    "kernel"
-   ]
-  },
-  {
-   "id": "CVE-2026-98374",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-98374",
-   "title": "[HIGH] Linux kernel: tcp: fix use-after-free of retransmit_skb_hint in tcp_send_synack()",
-   "content_text": "When tcp_send_synack() replaces the cloned SYN skb at the head of the retransmit queue with a copy, it frees the original with tcp_rtx_queue_unlink_and_free() and only repairs tp->highest_sack. tp->retransmit_skb_hint keeps pointing at the freed skbuff_fclone_cache object. The dangling hint is read in tcp_verify_retransmit_hint() and used as the root of the rbtree walk in tcp_xmit_retransmit_queue(). … Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-10-07T13:17:23Z",
-   "tags": [
-    "kernel"
    ]
   }
  ]

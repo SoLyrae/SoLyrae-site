@@ -118,6 +118,17 @@
    ]
   },
   {
+   "id": "DSA-6682-1",
+   "url": "https://lists.debian.org/debian-security-announce/2026/msg00604.html",
+   "title": "[WATCH] openssl - security update",
+   "content_text": "Several vulnerabilities have been discovered in OpenSSL, a Secure Sockets Layer toolkit, which could result in denial of service or information disclosure. Additional details can be found in the upstream advisories: https://openssl-library.org/news/secadv/20261110.txt https://openssl-library.org/news/secadv/20261117.txt https://openssl-library.org/news/secadv/20261124.txt… Debian stable. Run apt update and apt upgrade, then reboot if the kernel changed.",
+   "date_published": "2026-12-04T00:00:00Z",
+   "tags": [
+    "debian",
+    "openssl"
+   ]
+  },
+  {
    "id": "CVE-2026-143348",
    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143348",
    "title": "[WATCH] Linux kernel: ipv6: fix fib6 walker UAF on NLM_F_REPLACE",
@@ -839,17 +850,6 @@
    "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0346",
    "title": "[INFO] Debug impls for client session values expose TLS secrets",
    "content_text": "The Debug implementations of Tls12ClientSessionValue and Tls13ClientSessionValue were derived, and so included the TLS 1.2 master secret or TLS 1.3 resumption PSK in their output. Custom ClientSessionStore implementations that format these values with Debug (for example, when logging) could disclose these secrets to readers of the logs. This conflicts with rustls's [key-material redaction… Used by Agave v4.4.2: rustls 0.23.45. Already reviewed by the Agave team: the release's audit configuration lists this advisory as accepted, with the team's reasoning in ci/do-audit.sh. No action needed.",
-   "date_published": "2026-10-14T12:00:00Z",
-   "tags": [
-    "rust",
-    "agave"
-   ]
-  },
-  {
-   "id": "RUSTSEC-2026-0347",
-   "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0347",
-   "title": "[INFO] Buffered application data sent to outer server after ECH rejection",
-   "content_text": "When a server rejects Encrypted Client Hello (ECH), the client completes the handshake using the outer ClientHello and authenticates the server against the ECH config's public_name. At the end of that handshake, rustls encrypted and queued any application data buffered via ClientConnection::writer() *before* queueing the ech_required alert. The application correctly receives… Used by Agave v4.4.2: rustls 0.23.45. Already reviewed by the Agave team: the release's audit configuration lists this advisory as accepted, with the team's reasoning in ci/do-audit.sh. No action needed.",
    "date_published": "2026-10-14T12:00:00Z",
    "tags": [
     "rust",

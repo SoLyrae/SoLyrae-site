@@ -18,21 +18,111 @@
    ]
   },
   {
-   "id": "CVE-2026-143348",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143348",
-   "title": "[WATCH] Linux kernel: ipv6: fix fib6 walker UAF on NLM_F_REPLACE",
-   "content_text": "fib6_walker uses w->leaf to remember the next fib6_info to dump, so an RTM_GETROUTE dump can continue there on the next recvmsg(). This assumes that whoever removes a route from the tree also updates the walkers pointing at it. fib6_del_route() does: it moves w->leaf to the next route. The NLM_F_REPLACE branch of fib6_add_rt2node() does not: it removes the old route, fib6_add() frees it, and w->leaf… Linux kernel, network stack (ipv6). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-12-03T10:18:23Z",
+   "id": "CVE-2026-143292",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143292",
+   "title": "[HIGH] Linux kernel: tcp: wait for TIME_WAIT teardown before freeing per-netns ehash",
+   "content_text": "inet_twsk_kill() removes a TIME_WAIT socket from the established hash before it finishes using the ehash lock, hashinfo and bind tables, and before it drops the death-row reference. A running timer can therefore unhash its socket before inet_twsk_purge() reaches it. The purge cannot synchronize with that timer, and tcp_sk_exit_batch() can free the private ehash and hashinfo while inet_twsk_kill() is still using… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:18:14Z",
    "tags": [
     "kernel"
    ]
   },
   {
-   "id": "CVE-2026-143292",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143292",
-   "title": "[WATCH] Linux kernel: tcp: wait for TIME_WAIT teardown before freeing per-netns ehash",
-   "content_text": "inet_twsk_kill() removes a TIME_WAIT socket from the established hash before it finishes using the ehash lock, hashinfo and bind tables, and before it drops the death-row reference. A running timer can therefore unhash its socket before inet_twsk_purge() reaches it. The purge cannot synchronize with that timer, and tcp_sk_exit_batch() can free the private ehash and hashinfo while inet_twsk_kill() is still using… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-12-03T10:18:14Z",
+   "id": "CVE-2026-143262",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143262",
+   "title": "[HIGH] Linux kernel: tcp: ipv6: free ireq->ipv6_opt after an RCU grace period",
+   "content_text": "ireq->ipv6_opt is only set by calipso_req_setattr(), when a CALIPSO NetLabel mapping is configured. Request socket migration (net.ipv4.tcp_migrate_req=1, or a BPF_SK_REUSEPORT_SELECT_OR_MIGRATE program) clones the request socket with inet_reqsk_clone(), so that the old request socket and its clone share the same ipv6_opt, then reqsk_migrate_reset() clears the pointer in the old one. Another cpu holding a reference… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:18:08Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143258",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143258",
+   "title": "[HIGH] Linux kernel: net/mlx5e: TC, Fix double free of branch in failure",
+   "content_text": "When allocating the false branch fails in parse_branch_ctrl(), the already allocated true branch is freed but attr->branch_true is left pointing to it. The caller parse_tc_actions() fails the flow, and free_flow_post_acts(), mlx5_free_flow_attr_actions() which calls again free_branch_attr() on attr->branch_true. Clear the pointer after freeing it. This bug is theoretical and was compile tested only. Linux kernel, network card driver (net/mlx5e). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:18:05Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143234",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143234",
+   "title": "[HIGH] Linux kernel: net: skbuff: preserve fclone lifetime when freeing stolen heads",
+   "content_text": "skb_morph() can give an skb from skbuff_fclone_cache a page-fragment head without changing its fclone tag. IPv4 reassembly can produce such an skb, which can subsequently reach the GRO stolen-head path. napi_skb_free_stolen_head() puts the shell into the ordinary NAPI skb cache without dropping its fclone_ref. If the embedded companion is still live, KASAN poisons it along with the original, and later cache reuse… Linux kernel, network stack (net). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:18:02Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143210",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143210",
+   "title": "[HIGH] Linux kernel: net: skbuff: uncharge trimmed zerocopy frags on error",
+   "content_text": "zerocopy_sg_from_iter() accounts for the frags that it adds even when it returns an error: it adds the growth of skb->truesize to sk_wmem_queued and, unless the skb is pure zerocopy, charges it to the socket. On error, skb_zerocopy_iter_stream() cannot free the skb, as it may hold data from an earlier send. It trims the new frags, but leaves skb->truesize and their accounting in place. Repeated failed sends to… Linux kernel, network stack (net). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:17:58Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143203",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143203",
+   "title": "[HIGH] Linux kernel: tcp: do not resurrect a former listener with SO_ATTACH_REUSEPORT_[CE]BPF",
+   "content_text": "After listen() + shutdown(), a TCP socket is moved to the closed section of its reuseport group, while TCP_NEW_SYN_RECV requests can still reference it as rsk_listener. If SO_ATTACH_REUSEPORT_[CE]BPF is then used on this socket, reuseport_attach_prog() calls reuseport_alloc(), which resurrects it into the listening section of a new group, even though the socket is still in TCP_CLOSE. After close(), the socket… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:17:57Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143196",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143196",
+   "title": "[HIGH] Linux kernel: net/mlx5: HWS, fix flow meter release on FTE update",
+   "content_text": "HWS has no duplicate match. When a flower filter is replaced in place, its new rule waits as the pending duplicate of the old FTE. Once the old rule goes, switch_to_pending_act_dests() copies the pending actions over the FTE before update_fte() releases the actions of the old rule. An HWS rule reads the base id of its meter action through a pointer to the exe_aso of the FTE. That release takes the meter action of… Linux kernel, network card driver (net/mlx5). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:17:56Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143152",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143152",
+   "title": "[CRITICAL] Linux kernel: tcp: do not coalesce segments after FIN",
+   "content_text": "A FIN consumes a sequence number. If another FIN segment is coalesced into an skb that already carries FIN, end_seq advances to account for the additional FIN, but tcp_flags still contains only one FIN bit. When the preceding gap is filled and tcp_ofo_queue() processes the coalesced skb, rcv_nxt advances to the skb's end_seq. When the receive path consumes all data in the skb, copied_seq advances by the data length… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:17:49Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143150",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143150",
+   "title": "[HIGH] Linux kernel: tcp: fix request_sock use-after-free during Fast Open accept()",
+   "content_text": "Commit e3d95ad7da4f (\"inet: avoid fastopen lock for regular accept()\") made inet_csk_accept() check tfo_listener before taking fastopenq.lock to avoid taking the lock for connections that did not use Fast Open. reqsk_fastopen_remove() clears tfo_listener while holding fastopenq.lock, then reads req->sk. If inet_csk_accept() concurrently observes tfo_listener after it has been cleared, it skips fastopenq.lock… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:17:49Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143138",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143138",
+   "title": "[HIGH] Linux kernel: net: gro: avoid parsing headers from shared fragments",
+   "content_text": "When an skb has an empty linear head, skb_gro_reset_offset() can expose the first page fragment directly to GRO header parsers. For an SKBFL_SHARED_FRAG skb, those bytes may still be writable through a file mapping. Headers validated during receive can therefore differ from the headers later copied into the linear head and used during completion. For example, changing an IPv6 destination-options length between… Linux kernel, network stack (net). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:17:47Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143348",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143348",
+   "title": "[WATCH] Linux kernel: ipv6: fix fib6 walker UAF on NLM_F_REPLACE",
+   "content_text": "fib6_walker uses w->leaf to remember the next fib6_info to dump, so an RTM_GETROUTE dump can continue there on the next recvmsg(). This assumes that whoever removes a route from the tree also updates the walkers pointing at it. fib6_del_route() does: it moves w->leaf to the next route. The NLM_F_REPLACE branch of fib6_add_rt2node() does not: it removes the old route, fib6_add() frees it, and w->leaf… Linux kernel, network stack (ipv6). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:18:23Z",
    "tags": [
     "kernel"
    ]
@@ -48,71 +138,11 @@
    ]
   },
   {
-   "id": "CVE-2026-143262",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143262",
-   "title": "[WATCH] Linux kernel: tcp: ipv6: free ireq->ipv6_opt after an RCU grace period",
-   "content_text": "ireq->ipv6_opt is only set by calipso_req_setattr(), when a CALIPSO NetLabel mapping is configured. Request socket migration (net.ipv4.tcp_migrate_req=1, or a BPF_SK_REUSEPORT_SELECT_OR_MIGRATE program) clones the request socket with inet_reqsk_clone(), so that the old request socket and its clone share the same ipv6_opt, then reqsk_migrate_reset() clears the pointer in the old one. Another cpu holding a reference… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-12-03T10:18:08Z",
-   "tags": [
-    "kernel"
-   ]
-  },
-  {
-   "id": "CVE-2026-143258",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143258",
-   "title": "[WATCH] Linux kernel: net/mlx5e: TC, Fix double free of branch in failure",
-   "content_text": "When allocating the false branch fails in parse_branch_ctrl(), the already allocated true branch is freed but attr->branch_true is left pointing to it. The caller parse_tc_actions() fails the flow, and free_flow_post_acts(), mlx5_free_flow_attr_actions() which calls again free_branch_attr() on attr->branch_true. Clear the pointer after freeing it. This bug is theoretical and was compile tested only. Linux kernel, network card driver (net/mlx5e). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-12-03T10:18:05Z",
-   "tags": [
-    "kernel"
-   ]
-  },
-  {
    "id": "CVE-2026-143233",
    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143233",
    "title": "[WATCH] Linux kernel: xsk: fix list corruption in xsk_buff_add_frag()",
    "content_text": "In aligned mode, a fill ring address maps straight to its pool->heads[] entry. If user space posts the same address twice, a driver can pass xsk_buff_add_frag() a buffer that is the head of the frame or is already on pool->xskb_list or pool->free_list. Re-adding a linked node corrupts the list. With buffers A, B, C, B, xsk_rcv_zc() emits two descriptors instead of four and leaves the list head pointing at a… Linux kernel, network stack (xsk). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
    "date_published": "2026-12-03T10:18:02Z",
-   "tags": [
-    "kernel"
-   ]
-  },
-  {
-   "id": "CVE-2026-143234",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143234",
-   "title": "[WATCH] Linux kernel: net: skbuff: preserve fclone lifetime when freeing stolen heads",
-   "content_text": "skb_morph() can give an skb from skbuff_fclone_cache a page-fragment head without changing its fclone tag. IPv4 reassembly can produce such an skb, which can subsequently reach the GRO stolen-head path. napi_skb_free_stolen_head() puts the shell into the ordinary NAPI skb cache without dropping its fclone_ref. If the embedded companion is still live, KASAN poisons it along with the original, and later cache reuse… Linux kernel, network stack (net). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-12-03T10:18:02Z",
-   "tags": [
-    "kernel"
-   ]
-  },
-  {
-   "id": "CVE-2026-143210",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143210",
-   "title": "[WATCH] Linux kernel: net: skbuff: uncharge trimmed zerocopy frags on error",
-   "content_text": "zerocopy_sg_from_iter() accounts for the frags that it adds even when it returns an error: it adds the growth of skb->truesize to sk_wmem_queued and, unless the skb is pure zerocopy, charges it to the socket. On error, skb_zerocopy_iter_stream() cannot free the skb, as it may hold data from an earlier send. It trims the new frags, but leaves skb->truesize and their accounting in place. Repeated failed sends to… Linux kernel, network stack (net). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-12-03T10:17:58Z",
-   "tags": [
-    "kernel"
-   ]
-  },
-  {
-   "id": "CVE-2026-143203",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143203",
-   "title": "[WATCH] Linux kernel: tcp: do not resurrect a former listener with SO_ATTACH_REUSEPORT_[CE]BPF",
-   "content_text": "After listen() + shutdown(), a TCP socket is moved to the closed section of its reuseport group, while TCP_NEW_SYN_RECV requests can still reference it as rsk_listener. If SO_ATTACH_REUSEPORT_[CE]BPF is then used on this socket, reuseport_attach_prog() calls reuseport_alloc(), which resurrects it into the listening section of a new group, even though the socket is still in TCP_CLOSE. After close(), the socket… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-12-03T10:17:57Z",
-   "tags": [
-    "kernel"
-   ]
-  },
-  {
-   "id": "CVE-2026-143196",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143196",
-   "title": "[WATCH] Linux kernel: net/mlx5: HWS, fix flow meter release on FTE update",
-   "content_text": "HWS has no duplicate match. When a flower filter is replaced in place, its new rule waits as the pending duplicate of the old FTE. Once the old rule goes, switch_to_pending_act_dests() copies the pending actions over the FTE before update_fte() releases the actions of the old rule. An HWS rule reads the base id of its meter action through a pointer to the exe_aso of the FTE. That release takes the meter action of… Linux kernel, network card driver (net/mlx5). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-12-03T10:17:56Z",
    "tags": [
     "kernel"
    ]
@@ -133,26 +163,6 @@
    "title": "[WATCH] Linux kernel: net/mlx5e: Fix queue stats access to queues without stats",
    "content_text": "I am seeing the following mlx5e crash in the Meta fleet: pc : mlx5e_get_queue_stats_rx+0x4c/0xc8 Call trace: mlx5e_get_queue_stats_rx+0x4c/0xc8 (P) netdev_stat_queue_sum+0x78/0x480 netdev_nl_qstats_get_dump_one+0xf0/0x268 netdev_nl_qstats_get_dumpit+0x7c/0x1f8 When dumping device-wide qstats, the core calls the per-queue callbacks for every queue below real_num_{rx,tx}_queues, regardless of whether… Linux kernel, network card driver (net/mlx5e). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
    "date_published": "2026-12-03T10:17:51Z",
-   "tags": [
-    "kernel"
-   ]
-  },
-  {
-   "id": "CVE-2026-143150",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143150",
-   "title": "[WATCH] Linux kernel: tcp: fix request_sock use-after-free during Fast Open accept()",
-   "content_text": "Commit e3d95ad7da4f (\"inet: avoid fastopen lock for regular accept()\") made inet_csk_accept() check tfo_listener before taking fastopenq.lock to avoid taking the lock for connections that did not use Fast Open. reqsk_fastopen_remove() clears tfo_listener while holding fastopenq.lock, then reads req->sk. If inet_csk_accept() concurrently observes tfo_listener after it has been cleared, it skips fastopenq.lock… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-12-03T10:17:49Z",
-   "tags": [
-    "kernel"
-   ]
-  },
-  {
-   "id": "CVE-2026-143152",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143152",
-   "title": "[WATCH] Linux kernel: tcp: do not coalesce segments after FIN",
-   "content_text": "A FIN consumes a sequence number. If another FIN segment is coalesced into an skb that already carries FIN, end_seq advances to account for the additional FIN, but tcp_flags still contains only one FIN bit. When the preceding gap is filled and tcp_ofo_queue() processes the coalesced skb, rcv_nxt advances to the skb's end_seq. When the receive path consumes all data in the skb, copied_seq advances by the data length… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-12-03T10:17:49Z",
    "tags": [
     "kernel"
    ]
@@ -192,16 +202,6 @@
    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143137",
    "title": "[WATCH] Linux kernel: net: gro: do not undo remote checksum offload on merged packets",
    "content_text": "skb_gro_flush_final_remcsum() calls skb_gro_remcsum_cleanup() to undo the checksum adjustment done by skb_gro_remcsum_process() when the packet was not consumed by GRO. When the inner handler merged the packet (NAPI_GRO_CB(skb)->same_flow is set), grc->offset can no longer be trusted: - skb_gro_receive() either gives the frags or the head of the skb to the held packet, or uses skb_pull(skb, offset) before… Linux kernel, network stack (net). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-12-03T10:17:47Z",
-   "tags": [
-    "kernel"
-   ]
-  },
-  {
-   "id": "CVE-2026-143138",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143138",
-   "title": "[WATCH] Linux kernel: net: gro: avoid parsing headers from shared fragments",
-   "content_text": "When an skb has an empty linear head, skb_gro_reset_offset() can expose the first page fragment directly to GRO header parsers. For an SKBFL_SHARED_FRAG skb, those bytes may still be writable through a file mapping. Headers validated during receive can therefore differ from the headers later copied into the linear head and used during completion. For example, changing an IPv6 destination-options length between… Linux kernel, network stack (net). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
    "date_published": "2026-12-03T10:17:47Z",
    "tags": [
     "kernel"

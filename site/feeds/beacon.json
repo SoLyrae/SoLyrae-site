@@ -48,6 +48,106 @@
    ]
   },
   {
+   "id": "CVE-2026-143191",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143191",
+   "title": "[WATCH] Linux kernel: tcp: Pass req->rsk_listener to inet_csk_reqsk_queue_drop() in tcp_check_req().",
+   "content_text": "When connection migration happens in tcp_v[46]_rcv(), a new listener is passed to tcp_check_req(). When either of the following is true, * the new listener queue is full and net.ipv4.tcp_abort_on_overflow is set * the packet has RST or (not stripped) SYN tcp_check_req() sends RST and calls inet_csk_reqsk_queue_drop(). Here, the new listener is passed, and its qlen is decremented wrongly while reqsk is… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:17:55Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143163",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143163",
+   "title": "[WATCH] Linux kernel: net/mlx5e: Fix queue stats access to queues without stats",
+   "content_text": "I am seeing the following mlx5e crash in the Meta fleet: pc : mlx5e_get_queue_stats_rx+0x4c/0xc8 Call trace: mlx5e_get_queue_stats_rx+0x4c/0xc8 (P) netdev_stat_queue_sum+0x78/0x480 netdev_nl_qstats_get_dump_one+0xf0/0x268 netdev_nl_qstats_get_dumpit+0x7c/0x1f8 When dumping device-wide qstats, the core calls the per-queue callbacks for every queue below real_num_{rx,tx}_queues, regardless of whether… Linux kernel, network card driver (net/mlx5e). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:17:51Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143152",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143152",
+   "title": "[CRITICAL] Linux kernel: tcp: do not coalesce segments after FIN",
+   "content_text": "A FIN consumes a sequence number. If another FIN segment is coalesced into an skb that already carries FIN, end_seq advances to account for the additional FIN, but tcp_flags still contains only one FIN bit. When the preceding gap is filled and tcp_ofo_queue() processes the coalesced skb, rcv_nxt advances to the skb's end_seq. When the receive path consumes all data in the skb, copied_seq advances by the data length… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:17:49Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143150",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143150",
+   "title": "[HIGH] Linux kernel: tcp: fix request_sock use-after-free during Fast Open accept()",
+   "content_text": "Commit e3d95ad7da4f (\"inet: avoid fastopen lock for regular accept()\") made inet_csk_accept() check tfo_listener before taking fastopenq.lock to avoid taking the lock for connections that did not use Fast Open. reqsk_fastopen_remove() clears tfo_listener while holding fastopenq.lock, then reads req->sk. If inet_csk_accept() concurrently observes tfo_listener after it has been cleared, it skips fastopenq.lock… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:17:49Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143153",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143153",
+   "title": "[WATCH] Linux kernel: tcp: free saved_syn after an RCU grace period",
+   "content_text": "tcp_reqsk_record_syn() allocates saved_syn separately from its request socket. bpf_sock_ops_get_syn() can load that pointer while processing a retransmitted SYN under RCU. There are two ownership transfers which can let another CPU reclaim the allocation while such a reader is still using it. First, tcp_move_syn() transfers req->saved_syn to a newly created child socket. The child can be closed and… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:17:49Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143144",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143144",
+   "title": "[WATCH] Linux kernel: ipv6: reject routes without an inet6_dev",
+   "content_text": "ip6_route_output() and ip6_route_lookup() can return an error-free route whose rt6i_idev is NULL. Lowering an external nexthop device's MTU below IPV6_MIN_MTU tears down its inet6_dev, while fib6_ifdown() leaves routes using nexthop objects in the FIB. An unprivileged user with CAP_NET_ADMIN in a private user and network namespace can construct this state. Consumers which treat a route without an error as usable… Linux kernel, network stack (ipv6). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:17:48Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143146",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143146",
+   "title": "[WATCH] Linux kernel: ipv4: fib_trie: prevent speculative out-of-bounds child access",
+   "content_text": "fib_table_lookup() checks the child index against the bounds before passing it to get_child_rcu(). The index is derived from the lookup key, which in turn is derived from flp->daddr. A userspace process can therefore influence the index by triggering lookups for chosen destination IPv4 addresses. If this bounds check is mispredicted as in-bounds, an out-of-bounds index can be transiently passed to get_child_rcu()… Linux kernel, network stack (ipv4). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:17:48Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143137",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143137",
+   "title": "[WATCH] Linux kernel: net: gro: do not undo remote checksum offload on merged packets",
+   "content_text": "skb_gro_flush_final_remcsum() calls skb_gro_remcsum_cleanup() to undo the checksum adjustment done by skb_gro_remcsum_process() when the packet was not consumed by GRO. When the inner handler merged the packet (NAPI_GRO_CB(skb)->same_flow is set), grc->offset can no longer be trusted: - skb_gro_receive() either gives the frags or the head of the skb to the held packet, or uses skb_pull(skb, offset) before… Linux kernel, network stack (net). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:17:47Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-142949",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142949",
+   "title": "[WATCH] Linux kernel: tcp: fix NULL pointer dereference when restarting a Fast Open listener",
+   "content_text": "When a valid RST is received for a Fast Open child accepted before the three-way handshake completes, reqsk_fastopen_remove() adds the request_sock to the listener's RST list if the listener is in TCP_LISTEN. An application can call shutdown(SHUT_RD) on a listener socket. inet_csk_listen_stop() checks rskq_rst_head without holding fastopenq.lock. If rskq_rst_head is NULL, it does not acquire the lock and therefore… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-03T10:17:13Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-139098",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139098",
+   "title": "[HIGH] Linux kernel: tcp: avoid double destroy in tcp_abort() of an unaccepted child",
+   "content_text": "tcp_abort() checks for TCP_CLOSE while only owning the socket lock, then grabs the BH lock before calling tcp_done_with_error(). For a child still sitting in a listener accept queue (which can be reached via SOCK_DESTROY or bpf_sock_destroy()), inet_csk_listen_stop() can run in this window: it only holds the child BH lock, and calls inet_child_forget(), which disconnects, orphans and destroys the… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-11-30T14:18:18Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
    "id": "CVE-2026-143234",
    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143234",
    "title": "[HIGH] Linux kernel: net: skbuff: preserve fclone lifetime when freeing stolen heads",
@@ -83,26 +183,6 @@
    "title": "[HIGH] Linux kernel: net/mlx5: HWS, fix flow meter release on FTE update",
    "content_text": "HWS has no duplicate match. When a flower filter is replaced in place, its new rule waits as the pending duplicate of the old FTE. Once the old rule goes, switch_to_pending_act_dests() copies the pending actions over the FTE before update_fte() releases the actions of the old rule. An HWS rule reads the base id of its meter action through a pointer to the exe_aso of the FTE. That release takes the meter action of… Linux kernel, network card driver (net/mlx5). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
    "date_published": "2026-12-03T10:17:56Z",
-   "tags": [
-    "kernel"
-   ]
-  },
-  {
-   "id": "CVE-2026-143152",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143152",
-   "title": "[CRITICAL] Linux kernel: tcp: do not coalesce segments after FIN",
-   "content_text": "A FIN consumes a sequence number. If another FIN segment is coalesced into an skb that already carries FIN, end_seq advances to account for the additional FIN, but tcp_flags still contains only one FIN bit. When the preceding gap is filled and tcp_ofo_queue() processes the coalesced skb, rcv_nxt advances to the skb's end_seq. When the receive path consumes all data in the skb, copied_seq advances by the data length… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-12-03T10:17:49Z",
-   "tags": [
-    "kernel"
-   ]
-  },
-  {
-   "id": "CVE-2026-143150",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143150",
-   "title": "[HIGH] Linux kernel: tcp: fix request_sock use-after-free during Fast Open accept()",
-   "content_text": "Commit e3d95ad7da4f (\"inet: avoid fastopen lock for regular accept()\") made inet_csk_accept() check tfo_listener before taking fastopenq.lock to avoid taking the lock for connections that did not use Fast Open. reqsk_fastopen_remove() clears tfo_listener while holding fastopenq.lock, then reads req->sk. If inet_csk_accept() concurrently observes tfo_listener after it has been cleared, it skips fastopenq.lock… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-12-03T10:17:49Z",
    "tags": [
     "kernel"
    ]
@@ -159,76 +239,6 @@
    ]
   },
   {
-   "id": "CVE-2026-143191",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143191",
-   "title": "[WATCH] Linux kernel: tcp: Pass req->rsk_listener to inet_csk_reqsk_queue_drop() in tcp_check_req().",
-   "content_text": "When connection migration happens in tcp_v[46]_rcv(), a new listener is passed to tcp_check_req(). When either of the following is true, * the new listener queue is full and net.ipv4.tcp_abort_on_overflow is set * the packet has RST or (not stripped) SYN tcp_check_req() sends RST and calls inet_csk_reqsk_queue_drop(). Here, the new listener is passed, and its qlen is decremented wrongly while reqsk is… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-12-03T10:17:55Z",
-   "tags": [
-    "kernel"
-   ]
-  },
-  {
-   "id": "CVE-2026-143163",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143163",
-   "title": "[WATCH] Linux kernel: net/mlx5e: Fix queue stats access to queues without stats",
-   "content_text": "I am seeing the following mlx5e crash in the Meta fleet: pc : mlx5e_get_queue_stats_rx+0x4c/0xc8 Call trace: mlx5e_get_queue_stats_rx+0x4c/0xc8 (P) netdev_stat_queue_sum+0x78/0x480 netdev_nl_qstats_get_dump_one+0xf0/0x268 netdev_nl_qstats_get_dumpit+0x7c/0x1f8 When dumping device-wide qstats, the core calls the per-queue callbacks for every queue below real_num_{rx,tx}_queues, regardless of whether… Linux kernel, network card driver (net/mlx5e). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-12-03T10:17:51Z",
-   "tags": [
-    "kernel"
-   ]
-  },
-  {
-   "id": "CVE-2026-143153",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143153",
-   "title": "[WATCH] Linux kernel: tcp: free saved_syn after an RCU grace period",
-   "content_text": "tcp_reqsk_record_syn() allocates saved_syn separately from its request socket. bpf_sock_ops_get_syn() can load that pointer while processing a retransmitted SYN under RCU. There are two ownership transfers which can let another CPU reclaim the allocation while such a reader is still using it. First, tcp_move_syn() transfers req->saved_syn to a newly created child socket. The child can be closed and… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-12-03T10:17:49Z",
-   "tags": [
-    "kernel"
-   ]
-  },
-  {
-   "id": "CVE-2026-143144",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143144",
-   "title": "[WATCH] Linux kernel: ipv6: reject routes without an inet6_dev",
-   "content_text": "ip6_route_output() and ip6_route_lookup() can return an error-free route whose rt6i_idev is NULL. Lowering an external nexthop device's MTU below IPV6_MIN_MTU tears down its inet6_dev, while fib6_ifdown() leaves routes using nexthop objects in the FIB. An unprivileged user with CAP_NET_ADMIN in a private user and network namespace can construct this state. Consumers which treat a route without an error as usable… Linux kernel, network stack (ipv6). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-12-03T10:17:48Z",
-   "tags": [
-    "kernel"
-   ]
-  },
-  {
-   "id": "CVE-2026-143146",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143146",
-   "title": "[WATCH] Linux kernel: ipv4: fib_trie: prevent speculative out-of-bounds child access",
-   "content_text": "fib_table_lookup() checks the child index against the bounds before passing it to get_child_rcu(). The index is derived from the lookup key, which in turn is derived from flp->daddr. A userspace process can therefore influence the index by triggering lookups for chosen destination IPv4 addresses. If this bounds check is mispredicted as in-bounds, an out-of-bounds index can be transiently passed to get_child_rcu()… Linux kernel, network stack (ipv4). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-12-03T10:17:48Z",
-   "tags": [
-    "kernel"
-   ]
-  },
-  {
-   "id": "CVE-2026-143137",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143137",
-   "title": "[WATCH] Linux kernel: net: gro: do not undo remote checksum offload on merged packets",
-   "content_text": "skb_gro_flush_final_remcsum() calls skb_gro_remcsum_cleanup() to undo the checksum adjustment done by skb_gro_remcsum_process() when the packet was not consumed by GRO. When the inner handler merged the packet (NAPI_GRO_CB(skb)->same_flow is set), grc->offset can no longer be trusted: - skb_gro_receive() either gives the frags or the head of the skb to the held packet, or uses skb_pull(skb, offset) before… Linux kernel, network stack (net). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-12-03T10:17:47Z",
-   "tags": [
-    "kernel"
-   ]
-  },
-  {
-   "id": "CVE-2026-142949",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142949",
-   "title": "[WATCH] Linux kernel: tcp: fix NULL pointer dereference when restarting a Fast Open listener",
-   "content_text": "When a valid RST is received for a Fast Open child accepted before the three-way handshake completes, reqsk_fastopen_remove() adds the request_sock to the listener's RST list if the listener is in TCP_LISTEN. An application can call shutdown(SHUT_RD) on a listener socket. inet_csk_listen_stop() checks rskq_rst_head without holding fastopenq.lock. If rskq_rst_head is NULL, it does not acquire the lock and therefore… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-12-03T10:17:13Z",
-   "tags": [
-    "kernel"
-   ]
-  },
-  {
    "id": "USN-9466-1",
    "url": "https://ubuntu.com/security/notices/USN-9466-1",
    "title": "[HIGH] OpenSSL vulnerabilities",
@@ -247,16 +257,6 @@
    "date_published": "2026-12-02T20:09:21Z",
    "tags": [
     "ubuntu",
-    "kernel"
-   ]
-  },
-  {
-   "id": "CVE-2026-139098",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139098",
-   "title": "[HIGH] Linux kernel: tcp: avoid double destroy in tcp_abort() of an unaccepted child",
-   "content_text": "tcp_abort() checks for TCP_CLOSE while only owning the socket lock, then grabs the BH lock before calling tcp_done_with_error(). For a child still sitting in a listener accept queue (which can be reached via SOCK_DESTROY or bpf_sock_destroy()), inet_csk_listen_stop() can run in this window: it only holds the child BH lock, and calls inet_child_forget(), which disconnects, orphans and destroys the… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-11-30T14:18:18Z",
-   "tags": [
     "kernel"
    ]
   },

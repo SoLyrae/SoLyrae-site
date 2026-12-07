@@ -18,19 +18,9 @@
    ]
   },
   {
-   "id": "CVE-2026-143759",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143759",
-   "title": "[WATCH] Linux kernel: xsk: reject TX checksum requests that overflow skb->csum_start",
-   "content_text": "xsk_skb_metadata() sets the u16 skb->csum_start to hr + csum_start. With 64K pages, csum_start can be close to U16_MAX, so the sum can overflow. The checksum offset then becomes negative. With XDP_UMEM_TX_SW_CSUM, skb_checksum_help() triggers a warning. Without it, the device gets a CHECKSUM_PARTIAL skb with a negative offset. Reject this with -EINVAL. Use the limit of skb_partial_csum_set(), which also rejects… Linux kernel, network stack (xsk). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-12-07T02:18:49Z",
-   "tags": [
-    "kernel"
-   ]
-  },
-  {
    "id": "CVE-2026-143744",
    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143744",
-   "title": "[WATCH] Linux kernel: net/mlx5e: Release FIB event work flows before dropping RTNL",
+   "title": "[HIGH] Linux kernel: net/mlx5e: Release FIB event work flows before dropping RTNL",
    "content_text": "The FIB event work, neigh update work and the neigh stats work all use flow->tmp_list to hold the encap flows they work on, while RTNL is what keeps them from using it at the same time. mlx5e_tc_fib_event_work() drops RTNL before it is done with its list. A neigh work can then take the same flows while the FIB work is still walking them, and the two overwrite each other's list. Release the flow list before… Linux kernel, network card driver (net/mlx5e). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
    "date_published": "2026-12-07T02:18:47Z",
    "tags": [
@@ -40,9 +30,19 @@
   {
    "id": "CVE-2026-143741",
    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143741",
-   "title": "[WATCH] Linux kernel: net/mlx5: DR, Fix out-of-bounds write when sync to HW fails",
+   "title": "[HIGH] Linux kernel: net/mlx5: DR, Fix out-of-bounds write when sync to HW fails",
    "content_text": "mlx5dr_icm_free_chunk() moves a freed chunk to the \"hot\" chunks array by writing it to hot_chunks_arr and, once the accumulated hot memory crosses a threshold, triggers a sync to HW that flushes the array. The array is large enough to hold the chunks of a single accumulation cycle, and relies on the sync path to flush it. However, if sync to HW fails, hot chunks array is not cleared, and every subsequent… Linux kernel, network card driver (net/mlx5). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
    "date_published": "2026-12-07T02:18:46Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143759",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143759",
+   "title": "[WATCH] Linux kernel: xsk: reject TX checksum requests that overflow skb->csum_start",
+   "content_text": "xsk_skb_metadata() sets the u16 skb->csum_start to hr + csum_start. With 64K pages, csum_start can be close to U16_MAX, so the sum can overflow. The checksum offset then becomes negative. With XDP_UMEM_TX_SW_CSUM, skb_checksum_help() triggers a warning. Without it, the device gets a CHECKSUM_PARTIAL skb with a negative offset. Reject this with -EINVAL. Use the limit of skb_partial_csum_set(), which also rejects… Linux kernel, network stack (xsk). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-07T02:18:49Z",
    "tags": [
     "kernel"
    ]

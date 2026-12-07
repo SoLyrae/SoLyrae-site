@@ -18,6 +18,66 @@
    ]
   },
   {
+   "id": "CVE-2026-143759",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143759",
+   "title": "[WATCH] Linux kernel: xsk: reject TX checksum requests that overflow skb->csum_start",
+   "content_text": "xsk_skb_metadata() sets the u16 skb->csum_start to hr + csum_start. With 64K pages, csum_start can be close to U16_MAX, so the sum can overflow. The checksum offset then becomes negative. With XDP_UMEM_TX_SW_CSUM, skb_checksum_help() triggers a warning. Without it, the device gets a CHECKSUM_PARTIAL skb with a negative offset. Reject this with -EINVAL. Use the limit of skb_partial_csum_set(), which also rejects… Linux kernel, network stack (xsk). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-07T02:18:49Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143744",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143744",
+   "title": "[WATCH] Linux kernel: net/mlx5e: Release FIB event work flows before dropping RTNL",
+   "content_text": "The FIB event work, neigh update work and the neigh stats work all use flow->tmp_list to hold the encap flows they work on, while RTNL is what keeps them from using it at the same time. mlx5e_tc_fib_event_work() drops RTNL before it is done with its list. A neigh work can then take the same flows while the FIB work is still walking them, and the two overwrite each other's list. Release the flow list before… Linux kernel, network card driver (net/mlx5e). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-07T02:18:47Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143741",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143741",
+   "title": "[WATCH] Linux kernel: net/mlx5: DR, Fix out-of-bounds write when sync to HW fails",
+   "content_text": "mlx5dr_icm_free_chunk() moves a freed chunk to the \"hot\" chunks array by writing it to hot_chunks_arr and, once the accumulated hot memory crosses a threshold, triggers a sync to HW that flushes the array. The array is large enough to hold the chunks of a single accumulation cycle, and relies on the sync path to flush it. However, if sync to HW fails, hot chunks array is not cleared, and every subsequent… Linux kernel, network card driver (net/mlx5). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-07T02:18:46Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143705",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143705",
+   "title": "[WATCH] Linux kernel: tcp: Don't clear saddr before ->put_port().",
+   "content_text": "When CGROUP_INET4_POST_BIND or CGROUP_INET6_POST_BIND prog fails, inet_bind() / inet6_bind() calls sk->sk_prot->put_port(). For TCP, inet_put_port() calls inet_bhashfn_portaddr() to get the corresponding bhash2 bucket. inet_bhashfn_portaddr() requires saddr, but it is cleared before inet_put_port(), leading to bhash2 lock mismatch. This triggers list corruption or use-after-free by a conccurent thread… Linux kernel, network stack (tcp). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-07T02:18:42Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143579",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143579",
+   "title": "[WATCH] Linux kernel: ipv6: gro: limit the number of extension headers",
+   "content_text": "Hyunwoo Kim reported that a long chain of IPv6 extension headers can push the transport header offset of a GRO packet beyond what the 16-bit skb->transport_header can store. The truncated offset is later used by gro_receive_network_flush() to locate the network header of a packet held in the GRO list, leading to an out-of-bounds read. Since commit 3744b0964d52 (\"ipv6: Implement limits on extension header parsing\")… Linux kernel, network stack (ipv6). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-07T02:18:28Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
+   "id": "CVE-2026-143472",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143472",
+   "title": "[WATCH] Linux kernel: i40e: avoid resetting BQL state when freeing temporary Tx rings in set_ringparam",
+   "content_text": "Temporary Tx rings built by i40e_set_ringparam() while resizing descriptor counts are shallow struct copies of the live vsi->tx_rings[] entries, so they retain the same ring->netdev and ring->queue_index as the live ring they are staged to replace. If an error path frees one of these clones with i40e_free_tx_resources() before i40e_down() has run - either the i40e_setup_tx_descriptors() failure unwind loop, or the… Linux kernel, network card driver (i40e). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
+   "date_published": "2026-12-07T02:18:14Z",
+   "tags": [
+    "kernel"
+   ]
+  },
+  {
    "id": "CVE-2026-143292",
    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143292",
    "title": "[HIGH] Linux kernel: tcp: wait for TIME_WAIT teardown before freeing per-netns ehash",
@@ -789,71 +849,6 @@
    "tags": [
     "ubuntu",
     "kernel"
-   ]
-  },
-  {
-   "id": "USN-9161-1",
-   "url": "https://ubuntu.com/security/notices/USN-9161-1",
-   "title": "[CRITICAL] Linux kernel vulnerabilities",
-   "content_text": "Several security issues were discovered in the Linux kernel. An attacker could possibly use these to compromise the system. This update corrects flaws in the following subsystems: - S/390 drivers; - File systems infrastructure; - Internal shared memory driver; - Tracing infrastructure; (CVE-2025-39689, CVE-2025-39691, CVE-2025-39726) Ubuntu. Run apt update and apt upgrade, then reboot if the kernel changed.",
-   "date_published": "2026-11-19T09:57:49Z",
-   "tags": [
-    "ubuntu",
-    "kernel"
-   ]
-  },
-  {
-   "id": "USN-9027-2",
-   "url": "https://ubuntu.com/security/notices/USN-9027-2",
-   "title": "[CRITICAL] Linux kernel (FIPS) vulnerabilities",
-   "content_text": "Several security issues were discovered in the Linux kernel. An attacker could possibly use these to compromise the system. This update corrects flaws in the following subsystems: - x86 architecture; - Hardware monitoring drivers; - OCFS2 file system; - IPv4 networking; - Ethernet bridge; - Netfilter; - XFRM subsystem; (CVE-2025-21656, CVE-2026-63940, CVE-2026-74350, CVE-2026-98432, CVE-2026-99999) Ubuntu. Run apt update and apt upgrade, then reboot if the kernel changed.",
-   "date_published": "2026-11-13T10:30:15Z",
-   "tags": [
-    "ubuntu",
-    "kernel"
-   ]
-  },
-  {
-   "id": "USN-9091-1",
-   "url": "https://ubuntu.com/security/notices/USN-9091-1",
-   "title": "[HIGH] Linux kernel (NVIDIA Tegra) vulnerabilities",
-   "content_text": "It was discovered that some AMD processors did not properly perform Reverse Map Table (RMP) checks when the IOMMU accessed certain host buffers. A local attacker with hypervisor access could possibly use this to trigger an out-of-bounds condition and compromise the integrity of SEV-SNP guest memory. (CVE-2023-20585) Several security issues were discovered in the Linux kernel. An attacker could possibly use these to… Ubuntu 24.04. Run apt update and apt upgrade, then reboot if the kernel changed.",
-   "date_published": "2026-11-13T10:18:40Z",
-   "tags": [
-    "ubuntu",
-    "kernel"
-   ]
-  },
-  {
-   "id": "DSA-6628-1",
-   "url": "https://lists.debian.org/debian-security-announce/2026/msg00548.html",
-   "title": "[WATCH] linux - security update",
-   "content_text": "Several vulnerabilities have been discovered in the Linux kernel that may lead to a privilege escalation, denial of service or information leaks. https://security-tracker.debian.org/tracker/DSA-6628-1 Debian stable. Run apt update and apt upgrade, then reboot if the kernel changed.",
-   "date_published": "2026-11-13T00:00:00Z",
-   "tags": [
-    "debian",
-    "kernel"
-   ]
-  },
-  {
-   "id": "CVE-2026-98432",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-98432",
-   "title": "[CRITICAL] Linux kernel: ipv4: free inet_opt and ireq_opt after an RCU grace period",
-   "content_text": "tcp_v4_syn_recv_sock() transfers ownership of ireq->ireq_opt to the child socket (newinet->inet_opt) without copying it. Another cpu can concurrently process a retransmitted SYN for the same request socket, and send a SYNACK from tcp_check_req(). tcp_v4_send_synack() and inet_csk_route_req() read ireq->ireq_opt under rcu_read_lock() only, and ip_build_and_send_pkt() and ip_options_build() then read opt->optlen… Linux kernel, network stack (ipv4). Check your distribution's security notice for this CVE and plan a kernel update and reboot once a fix is available.",
-   "date_published": "2026-10-15T13:17:13Z",
-   "tags": [
-    "kernel"
-   ]
-  },
-  {
-   "id": "RUSTSEC-2026-0346",
-   "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0346",
-   "title": "[INFO] Debug impls for client session values expose TLS secrets",
-   "content_text": "The Debug implementations of Tls12ClientSessionValue and Tls13ClientSessionValue were derived, and so included the TLS 1.2 master secret or TLS 1.3 resumption PSK in their output. Custom ClientSessionStore implementations that format these values with Debug (for example, when logging) could disclose these secrets to readers of the logs. This conflicts with rustls's [key-material redaction… Used by Agave v4.4.2: rustls 0.23.45. Already reviewed by the Agave team: the release's audit configuration lists this advisory as accepted, with the team's reasoning in ci/do-audit.sh. No action needed.",
-   "date_published": "2026-10-14T12:00:00Z",
-   "tags": [
-    "rust",
-    "agave"
    ]
   }
  ]

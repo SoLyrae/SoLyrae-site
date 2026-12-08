@@ -135,6 +135,18 @@
    ]
   },
   {
+   "id": "RUSTSEC-2026-0659",
+   "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0659",
+   "title": "[WATCH] Deserialization of bool in a map key can produce non-UTF-8 error message",
+   "content_text": "Code that deserializes directly from JSON text into a strongly typed Rust map with a boolean key type (such as HashMap ) will perform undefined behavior if one of the JSON object keys in the input data begins with a non-ASCII character. rust fn main() { let json = \"{\\\"éx\\\":1}\"; let err = serde_json::from_str:: >(json).unwrap_err().to_string(); println!(\"valid_utf8={}\"… Used by Agave v4.4.2, Jito v4.4.2-jito: serde_json 1.0.151. Included in the client release. Follow official client updates and guidance.",
+   "date_published": "2026-12-06T12:00:00Z",
+   "tags": [
+    "rust",
+    "agave",
+    "jito"
+   ]
+  },
+  {
    "id": "CVE-2026-143292",
    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143292",
    "title": "[HIGH] Linux kernel: tcp: wait for TIME_WAIT teardown before freeing per-netns ehash",
@@ -837,17 +849,6 @@
    "title": "[CRITICAL] Linux kernel (AWS) vulnerabilities",
    "content_text": "Several security issues were discovered in the Linux kernel. An attacker could possibly use these to compromise the system. This update corrects flaws in the following subsystems: - Stream parser; - x86 architecture; - GPU drivers; - HID subsystem; - I3C subsystem; - MemoryStick subsystem; - Network drivers; - Ethernet team driver; - NVME drivers; - S/390 drivers; - SCSI subsystem; - Greybus lights staging drivers… Ubuntu. Run apt update and apt upgrade, then reboot if the kernel changed.",
    "date_published": "2026-11-19T13:42:36Z",
-   "tags": [
-    "ubuntu",
-    "kernel"
-   ]
-  },
-  {
-   "id": "USN-9168-1",
-   "url": "https://ubuntu.com/security/notices/USN-9168-1",
-   "title": "[HIGH] Linux kernel vulnerabilities",
-   "content_text": "Several security issues were discovered in the Linux kernel. An attacker could possibly use these to compromise the system. This update corrects flaws in the following subsystems: - Stream parser; - ARM64 architecture; - S390 architecture; - x86 architecture; - Compressed RAM block device driver; - Bluetooth drivers; - GPIO subsystem; - GPU drivers; - HID subsystem; - Microsoft Hyper-V drivers; - Hardware monitoring… Ubuntu. Run apt update and apt upgrade, then reboot if the kernel changed.",
-   "date_published": "2026-11-19T13:42:32Z",
    "tags": [
     "ubuntu",
     "kernel"

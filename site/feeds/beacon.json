@@ -18,6 +18,50 @@
    ]
   },
   {
+   "id": "USN-9781-1",
+   "url": "https://ubuntu.com/security/notices/USN-9781-1",
+   "title": "[WATCH] Linux kernel vulnerability",
+   "content_text": "A security issue was discovered in the Linux kernel. An attacker could possibly use this to compromise the system. This update corrects flaws in the following subsystems: - File systems infrastructure; Ubuntu. Run apt update and apt upgrade, then reboot if the kernel changed.",
+   "date_published": "2026-12-10T14:43:50Z",
+   "tags": [
+    "ubuntu",
+    "kernel"
+   ]
+  },
+  {
+   "id": "USN-9780-1",
+   "url": "https://ubuntu.com/security/notices/USN-9780-1",
+   "title": "[CRITICAL] Linux kernel vulnerabilities",
+   "content_text": "Several security issues were discovered in the Linux kernel. An attacker could possibly use these to compromise the system. This update corrects flaws in the following subsystems: - Drivers core; - Ext4 file system; - Pstore file system; - IPv4 networking; - IPv6 networking; (CVE-2022-49385, CVE-2023-53285, CVE-2023-53331, CVE-2026-80844, CVE-2026-99288) Ubuntu. Run apt update and apt upgrade, then reboot if the kernel changed. This update fixes CVE-2026-99288, which an official operator notice asks validators to patch urgently.",
+   "date_published": "2026-12-10T14:43:43Z",
+   "tags": [
+    "ubuntu",
+    "kernel"
+   ]
+  },
+  {
+   "id": "USN-9779-1",
+   "url": "https://ubuntu.com/security/notices/USN-9779-1",
+   "title": "[CRITICAL] Linux kernel vulnerabilities",
+   "content_text": "Several security issues were discovered in the Linux kernel. An attacker could possibly use these to compromise the system. This update corrects flaws in the following subsystems: - Bluetooth drivers; - Network drivers; - Virtio Host (VHOST) subsystem; - Xen hypervisor drivers; - File systems infrastructure; - IPv4 networking; - IPv6 networking; - SCTP protocol; (CVE-2022-49555, CVE-2025-37949, CVE-2025-39691… Ubuntu. Run apt update and apt upgrade, then reboot if the kernel changed. This update fixes CVE-2026-99288, which an official operator notice asks validators to patch urgently.",
+   "date_published": "2026-12-10T14:43:37Z",
+   "tags": [
+    "ubuntu",
+    "kernel"
+   ]
+  },
+  {
+   "id": "USN-9778-1",
+   "url": "https://ubuntu.com/security/notices/USN-9778-1",
+   "title": "[CRITICAL] Linux kernel vulnerabilities",
+   "content_text": "Several security issues were discovered in the Linux kernel. An attacker could possibly use these to compromise the system. This update corrects flaws in the following subsystems: - Network drivers; - Virtio Host (VHOST) subsystem; - IPv4 networking; - IPv6 networking; - SCTP protocol; (CVE-2026-74469, CVE-2026-74580, CVE-2026-80844, CVE-2026-81000, CVE-2026-99288) Ubuntu. Run apt update and apt upgrade, then reboot if the kernel changed. This update fixes CVE-2026-99288, which an official operator notice asks validators to patch urgently.",
+   "date_published": "2026-12-10T14:43:29Z",
+   "tags": [
+    "ubuntu",
+    "kernel"
+   ]
+  },
+  {
    "id": "USN-9776-1",
    "url": "https://ubuntu.com/security/notices/USN-9776-1",
    "title": "[CRITICAL] Linux kernel (NVIDIA Tegra) vulnerabilities",
@@ -76,7 +120,7 @@
    "id": "USN-9772-1",
    "url": "https://ubuntu.com/security/notices/USN-9772-1",
    "title": "[CRITICAL] Linux kernel vulnerabilities",
-   "content_text": "Several security issues were discovered in the Linux kernel. An attacker could possibly use these to compromise the system. This update corrects flaws in the following subsystems: - ARM64 architecture; - x86 architecture; - Xen block device drivers; - InfiniBand drivers; - Network drivers; - NVME drivers; - PTP clock framework; - IPv4 networking; - IPv6 networking; - SMC sockets; (CVE-2024-53224, CVE-2025-38734… Ubuntu. Run apt update and apt upgrade, then reboot if the kernel changed. This update fixes CVE-2026-99288, which an official operator notice asks validators to patch urgently.",
+   "content_text": "Several security issues were discovered in the Linux kernel. An attacker could possibly use these to compromise the system. This update corrects flaws in the following subsystems: - ARM64 architecture; - x86 architecture; - Xen block device drivers; - InfiniBand drivers; - Network drivers; - NVME drivers; - PTP clock framework; - IPv4 networking; - IPv6 networking; - SMC sockets; (CVE-2024-53224, CVE-2025-38734… Ubuntu. Run apt update and apt upgrade, then reboot if the kernel changed. This update fixes CVE-2026-99288, which an official operator notice asks validators to patch urgently. This update fixes CVE-2026-99288, which an official operator notice asks validators to patch urgently.",
    "date_published": "2026-12-10T13:33:38Z",
    "tags": [
     "ubuntu",
@@ -87,7 +131,7 @@
    "id": "USN-9769-1",
    "url": "https://ubuntu.com/security/notices/USN-9769-1",
    "title": "[CRITICAL] Linux kernel (Low Latency) vulnerabilities",
-   "content_text": "Several security issues were discovered in the Linux kernel. An attacker could possibly use these to compromise the system. This update corrects flaws in the following subsystems: - Multiple devices driver; - eXpress Data Path; - Kernel build system; - ARM64 architecture; - PowerPC architecture; - RISC-V architecture; - S390 architecture; - x86 architecture; - Block layer subsystem; - Cryptographic API; - Intel NPU… Ubuntu. Run apt update and apt upgrade, then reboot if the kernel changed. This update fixes CVE-2026-99288, which an official operator notice asks validators to patch urgently.",
+   "content_text": "Several security issues were discovered in the Linux kernel. An attacker could possibly use these to compromise the system. This update corrects flaws in the following subsystems: - Multiple devices driver; - eXpress Data Path; - Kernel build system; - ARM64 architecture; - PowerPC architecture; - RISC-V architecture; - S390 architecture; - x86 architecture; - Block layer subsystem; - Cryptographic API; - Intel NPU… Ubuntu. Run apt update and apt upgrade, then reboot if the kernel changed. This update fixes CVE-2026-99288, which an official operator notice asks validators to patch urgently. This update fixes CVE-2026-99288, which an official operator notice asks validators to patch urgently.",
    "date_published": "2026-12-10T13:33:38Z",
    "tags": [
     "ubuntu",
@@ -98,7 +142,7 @@
    "id": "USN-9766-1",
    "url": "https://ubuntu.com/security/notices/USN-9766-1",
    "title": "[CRITICAL] Linux kernel vulnerabilities",
-   "content_text": "Several security issues were discovered in the Linux kernel. An attacker could possibly use these to compromise the system. This update corrects flaws in the following subsystems: - Ublk userspace block driver; - File systems infrastructure; - RxRPC session sockets; - User-space API (UAPI); - ARM32 architecture; - ARM64 architecture; - M68K architecture; - MIPS architecture; - PowerPC architecture; - RISC-V… Ubuntu. Run apt update and apt upgrade, then reboot if the kernel changed. This update fixes CVE-2026-99288, which an official operator notice asks validators to patch urgently.",
+   "content_text": "Several security issues were discovered in the Linux kernel. An attacker could possibly use these to compromise the system. This update corrects flaws in the following subsystems: - Ublk userspace block driver; - File systems infrastructure; - RxRPC session sockets; - User-space API (UAPI); - ARM32 architecture; - ARM64 architecture; - M68K architecture; - MIPS architecture; - PowerPC architecture; - RISC-V… Ubuntu. Run apt update and apt upgrade, then reboot if the kernel changed. This update fixes CVE-2026-99288, which an official operator notice asks validators to patch urgently. This update fixes CVE-2026-99288, which an official operator notice asks validators to patch urgently.",
    "date_published": "2026-12-10T13:33:29Z",
    "tags": [
     "ubuntu",
@@ -136,6 +180,17 @@
    "tags": [
     "ubuntu",
     "kernel"
+   ]
+  },
+  {
+   "id": "DSA-6700-1",
+   "url": "https://lists.debian.org/debian-security-announce/2026/msg00623.html",
+   "title": "[WATCH] containerd - security update",
+   "content_text": "Multiple vulnerabilities were discovered in containerd, a container runtime, which could result in security restriction bypass, denial of service, or propagation of untrusted image metadata. https://security-tracker.debian.org/tracker/DSA-6700-1 Debian stable. Run apt update and apt upgrade, then reboot if the kernel changed.",
+   "date_published": "2026-12-10T00:00:00Z",
+   "tags": [
+    "debian",
+    "docker"
    ]
   },
   {
@@ -790,61 +845,6 @@
    "title": "[CRITICAL] Linux kernel (NVIDIA Tegra IGX) vulnerabilities",
    "content_text": "Several security issues were discovered in the Linux kernel. An attacker could possibly use these to compromise the system. This update corrects flaws in the following subsystems: - x86 architecture; - Hardware monitoring drivers; - OCFS2 file system; - IPv4 networking; - Ethernet bridge; - Netfilter; - XFRM subsystem; (CVE-2025-21656, CVE-2026-63940, CVE-2026-74350, CVE-2026-98432, CVE-2026-99999) Ubuntu. Run apt update and apt upgrade, then reboot if the kernel changed.",
    "date_published": "2026-11-20T16:08:41Z",
-   "tags": [
-    "ubuntu",
-    "kernel"
-   ]
-  },
-  {
-   "id": "USN-9183-1",
-   "url": "https://ubuntu.com/security/notices/USN-9183-1",
-   "title": "[HIGH] Linux kernel (FIPS) vulnerabilities",
-   "content_text": "Several security issues were discovered in the Linux kernel. An attacker could possibly use these to compromise the system. This update corrects flaws in the following subsystems: - USB Gadget drivers; - Memory management; - Multiple devices driver; - Network file systems library; - Networking core; - eXpress Data Path; - Stream parser; - Kernel build system; - ARM32 architecture; - ARM64 architecture; - M68K… Ubuntu. Run apt update and apt upgrade, then reboot if the kernel changed.",
-   "date_published": "2026-11-20T15:34:40Z",
-   "tags": [
-    "ubuntu",
-    "kernel"
-   ]
-  },
-  {
-   "id": "USN-9173-2",
-   "url": "https://ubuntu.com/security/notices/USN-9173-2",
-   "title": "[HIGH] Linux kernel vulnerabilities",
-   "content_text": "Several security issues were discovered in the Linux kernel. An attacker could possibly use these to compromise the system. This update corrects flaws in the following subsystems: - Multiple devices driver; - eXpress Data Path; - Kernel build system; - ARM64 architecture; - PowerPC architecture; - RISC-V architecture; - S390 architecture; - x86 architecture; - Block layer subsystem; - Cryptographic API; - Intel NPU… Ubuntu. Run apt update and apt upgrade, then reboot if the kernel changed.",
-   "date_published": "2026-11-20T15:33:51Z",
-   "tags": [
-    "ubuntu",
-    "kernel"
-   ]
-  },
-  {
-   "id": "USN-9168-3",
-   "url": "https://ubuntu.com/security/notices/USN-9168-3",
-   "title": "[HIGH] Linux kernel vulnerabilities",
-   "content_text": "Several security issues were discovered in the Linux kernel. An attacker could possibly use these to compromise the system. This update corrects flaws in the following subsystems: - Stream parser; - ARM64 architecture; - S390 architecture; - x86 architecture; - Compressed RAM block device driver; - Bluetooth drivers; - GPIO subsystem; - GPU drivers; - HID subsystem; - Microsoft Hyper-V drivers; - Hardware monitoring… Ubuntu. Run apt update and apt upgrade, then reboot if the kernel changed.",
-   "date_published": "2026-11-20T15:33:37Z",
-   "tags": [
-    "ubuntu",
-    "kernel"
-   ]
-  },
-  {
-   "id": "USN-9167-2",
-   "url": "https://ubuntu.com/security/notices/USN-9167-2",
-   "title": "[HIGH] Linux kernel vulnerabilities",
-   "content_text": "Several security issues were discovered in the Linux kernel. An attacker could possibly use these to compromise the system. This update corrects flaws in the following subsystems: - Stream parser; - ARM64 architecture; - S390 architecture; - x86 architecture; - Drivers core; - Compressed RAM block device driver; - Bluetooth drivers; - GPIO subsystem; - GPU drivers; - HID subsystem; - Microsoft Hyper-V drivers; -… Ubuntu. Run apt update and apt upgrade, then reboot if the kernel changed.",
-   "date_published": "2026-11-20T15:33:37Z",
-   "tags": [
-    "ubuntu",
-    "kernel"
-   ]
-  },
-  {
-   "id": "USN-9169-2",
-   "url": "https://ubuntu.com/security/notices/USN-9169-2",
-   "title": "[CRITICAL] Linux kernel vulnerabilities",
-   "content_text": "Several security issues were discovered in the Linux kernel. An attacker could possibly use these to compromise the system. This update corrects flaws in the following subsystems: - Stream parser; - x86 architecture; - GPU drivers; - HID subsystem; - I3C subsystem; - MemoryStick subsystem; - Network drivers; - Ethernet team driver; - NVME drivers; - S/390 drivers; - SCSI subsystem; - Greybus lights staging drivers… Ubuntu. Run apt update and apt upgrade, then reboot if the kernel changed.",
-   "date_published": "2026-11-20T15:33:29Z",
    "tags": [
     "ubuntu",
     "kernel"
